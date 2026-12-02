@@ -20,16 +20,35 @@ router.get('/', async (req, res) => {
 
 router.post('/', async (req, res) => {
   try {
-    const { assignmentId, farmerId, date, treesCut } = req.body;
+    let { assignmentId, farmerId, date, treesCut } = req.body;
     const workerId = req.session.userId;
     const logDate = date || todayStr();
-    const existing = await CuttingLog.findOne({ workerId, assignmentId, date: logDate });
-    if (existing) {
-      existing.treesCut += Number(treesCut) || 0;
-      await existing.save();
-      return res.json(existing);
+
+    // Clean up empty strings — treat "" as null
+    if (!assignmentId || assignmentId === 'null' || assignmentId === '') assignmentId = null;
+    if (!farmerId || farmerId === 'null' || farmerId === '') farmerId = null;
+
+    if (!workerId) return res.status(401).json({ error: 'Not authenticated' });
+    if (!treesCut || Number(treesCut) <= 0) return res.status(400).json({ error: 'treesCut must be > 0' });
+    if (!farmerId) return res.status(400).json({ error: 'Please select a farmer' });
+
+    // If same worker+assignment+date log exists, add to it
+    if (assignmentId) {
+      const existing = await CuttingLog.findOne({ workerId, assignmentId, date: logDate });
+      if (existing) {
+        existing.treesCut += Number(treesCut);
+        await existing.save();
+        return res.json(existing);
+      }
     }
-    const log = await CuttingLog.create({ assignmentId, workerId, farmerId, date: logDate, treesCut: Number(treesCut)||0 });
+
+    const log = await CuttingLog.create({
+      assignmentId: assignmentId || undefined,
+      workerId,
+      farmerId,
+      date: logDate,
+      treesCut: Number(treesCut)
+    });
     res.status(201).json(log);
   } catch (e) { res.status(500).json({ error: e.message }); }
 });

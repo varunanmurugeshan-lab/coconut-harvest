@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+.DS_Store
+Sri-Kuzhali-Traders-main/node_modules/
+Sri-Kuzhali-Traders-main/dist/
