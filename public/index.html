@@ -3,484 +3,777 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sri Kuzhali Traders</title>
+<title>Sri Kuzhali Traders – Coconut Harvest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
+:root {
+  --primary-dark:#0d2b1e;
+  --primary:#1a4731;
+  --primary-mid:#2d6a4f;
+  --primary-light:#40916c;
+  --primary-soft:#d8f3dc;
+  --gold:#c9924a;
+  --gold-light:#fef3e2;
+  --text-primary:#0f172a;
+  --text-secondary:#64748b;
+  --border:#e2e8f0;
+  --white:#ffffff;
+  --danger:#ef4444;
+  --success:#22c55e;
+  --warning:#f59e0b;
+  --bg:#f8fafc;
+  --card-shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.04);
+}
 *{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'Segoe UI',sans-serif;background:#f0f4f0;min-height:100vh;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh;font-size:13px;}
 
-/* LOGIN */
-#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1b4332,#2d6a4f);}
-.login-box{background:#fff;border-radius:16px;padding:40px 36px;width:380px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,0.25);}
-.login-logo{text-align:center;margin-bottom:18px;}
-.login-logo img{width:80px;height:80px;object-fit:contain;border-radius:50%;}
-.login-logo .fallback-icon{font-size:64px;line-height:1;}
-.login-title{text-align:center;color:#1b4332;font-size:1.5rem;font-weight:700;margin-bottom:4px;}
-.login-tagline{text-align:center;color:#2d6a4f;font-size:0.9rem;margin-bottom:24px;}
-.form-group{margin-bottom:16px;}
-.form-group label{display:block;font-size:0.85rem;font-weight:600;color:#1b4332;margin-bottom:6px;}
-.form-group input{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:0.95rem;transition:border-color 0.2s;}
-.form-group input:focus{outline:none;border-color:#2d6a4f;}
-.btn-login{width:100%;padding:12px;background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:8px;}
-.btn-login:hover{background:linear-gradient(135deg,#2d6a4f,#40916c);}
-#loginError{color:#c0392b;text-align:center;font-size:0.88rem;margin-top:10px;min-height:20px;}
+/* ---- LOGIN ---- */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#0d2b1e 0%,#1a4731 50%,#2d6a4f 100%);}
+.login-wrap{width:420px;max-width:95vw;}
+.login-card{background:var(--white);border-radius:20px;padding:44px 40px;box-shadow:0 25px 60px rgba(0,0,0,.35);}
+.login-logo-row{display:flex;flex-direction:column;align-items:center;margin-bottom:28px;}
+.login-logo-row img{width:72px;height:72px;border-radius:14px;object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.login-logo-fallback{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#1a4731,#40916c);display:flex;align-items:center;justify-content:center;font-size:36px;}
+.login-brand{font-size:22px;font-weight:800;color:var(--primary);margin-top:14px;letter-spacing:-.3px;}
+.login-tagline{font-size:12px;color:var(--gold);font-style:italic;margin-top:3px;}
+.login-heading{font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.login-sub{font-size:12px;color:var(--text-secondary);margin-bottom:24px;}
+.lf-group{margin-bottom:16px;}
+.lf-group label{display:block;font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.lf-group .input-wrap{position:relative;}
+.lf-group .input-wrap i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:13px;}
+.lf-group input{width:100%;padding:11px 12px 11px 36px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;transition:border-color .2s,box-shadow .2s;background:var(--white);}
+.lf-group input:focus{outline:none;border-color:var(--primary-mid);box-shadow:0 0 0 3px rgba(45,106,79,.12);}
+.btn-login-main{width:100%;padding:13px;background:linear-gradient(135deg,var(--primary),var(--primary-mid));color:var(--white);border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:6px;transition:transform .15s,box-shadow .15s;letter-spacing:.2px;}
+.btn-login-main:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,71,49,.35);}
+#loginError{color:var(--danger);text-align:center;font-size:12px;margin-top:10px;min-height:18px;}
+.login-footer{text-align:center;font-size:11px;color:var(--text-secondary);margin-top:20px;}
 
-/* APP */
+/* ---- APP SHELL ---- */
 #appScreen{display:none;}
-.sidebar{position:fixed;top:0;left:0;width:240px;height:100vh;background:linear-gradient(180deg,#1b4332,#2d6a4f);color:#fff;display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
-.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.15);}
-.sidebar-header .brand{font-size:1rem;font-weight:700;line-height:1.3;}
-.sidebar-header .sub{font-size:0.75rem;opacity:0.75;margin-top:2px;}
-.sidebar-user{padding:14px 20px;font-size:0.82rem;opacity:0.85;border-bottom:1px solid rgba(255,255,255,0.1);}
-.sidebar-user span{font-weight:600;}
-nav{flex:1;padding:12px 0;}
-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.9rem;cursor:pointer;border-left:3px solid transparent;transition:all 0.2s;}
-nav a:hover,nav a.active{background:rgba(255,255,255,0.12);color:#fff;border-left-color:#b5833a;}
-nav a .nav-icon{font-size:1.1rem;width:22px;text-align:center;}
-.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.1);}
-.btn-logout{width:100%;padding:9px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:7px;cursor:pointer;font-size:0.88rem;}
-.btn-logout:hover{background:rgba(255,255,255,0.2);}
 
-.main-content{margin-left:240px;padding:28px 32px;min-height:100vh;}
-.hamburger{display:none;position:fixed;top:14px;left:14px;z-index:200;background:#1b4332;color:#fff;border:none;border-radius:7px;padding:8px 11px;font-size:1.3rem;cursor:pointer;}
+/* ---- SIDEBAR ---- */
+.sidebar{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--primary-dark);display:flex;flex-direction:column;z-index:200;overflow-y:auto;overflow-x:hidden;}
+.sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px;}
+.sidebar-logo img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;}
+.sidebar-logo-fallback{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#1a4731,#40916c);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.sidebar-brand-text .brand-name{font-size:13px;font-weight:700;color:var(--white);line-height:1.3;}
+.sidebar-brand-text .brand-tagline{font-size:10px;color:var(--gold);font-style:italic;margin-top:1px;}
+.sidebar-nav{flex:1;padding:12px 0;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 20px;color:rgba(255,255,255,.75);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;border-left:3px solid transparent;transition:all .18s;user-select:none;}
+.nav-item i{font-size:14px;width:18px;text-align:center;flex-shrink:0;}
+.nav-item:hover{background:rgba(255,255,255,.06);color:var(--white);}
+.nav-item.active{background:rgba(201,146,74,.12);color:var(--white);border-left-color:var(--gold);}
+.sidebar-user-block{padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);}
+.sidebar-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--white);flex-shrink:0;}
+.sidebar-user-info{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sidebar-user-name{font-size:12px;font-weight:600;color:var(--white);}
+.sidebar-role-badge{display:inline-block;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.3px;margin-top:2px;}
+.role-owner{background:rgba(201,146,74,.25);color:var(--gold);}
+.role-worker{background:rgba(64,145,108,.25);color:#74d8a0;}
+.btn-logout-sidebar{width:100%;padding:9px;background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.2);border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;font-family:inherit;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn-logout-sidebar:hover{background:rgba(239,68,68,.22);color:#fff;}
 
-/* PAGES */
+/* ---- HAMBURGER ---- */
+.hamburger{display:none;position:fixed;top:14px;left:14px;z-index:300;background:var(--primary);color:var(--white);border:none;border-radius:8px;padding:9px 11px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+
+/* ---- MAIN CONTENT ---- */
+.main-content{margin-left:260px;min-height:100vh;background:var(--bg);}
+.page-wrapper{padding:24px;}
+
+/* ---- PAGE HEADER BAR ---- */
+.page-top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.page-title-group .page-title{font-size:20px;font-weight:800;color:var(--text-primary);letter-spacing:-.3px;}
+.page-title-group .page-sub{font-size:12px;color:var(--text-secondary);margin-top:3px;}
+.page-top-bar-right{text-align:right;}
+.top-date{font-size:12px;color:var(--text-secondary);}
+.top-greeting{font-size:13px;font-weight:600;color:var(--primary);}
+
+/* ---- PAGES ---- */
 .page{display:none;}
 .page.active{display:block;}
-.page-header{margin-bottom:24px;}
-.page-header h1{font-size:1.6rem;color:#1b4332;font-weight:700;}
-.page-header p{color:#555;font-size:0.9rem;margin-top:4px;}
 
-/* CARDS */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-bottom:28px;}
-.stat-card{background:#fff;border-radius:12px;padding:20px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #2d6a4f;}
-.stat-card .stat-label{font-size:0.78rem;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
-.stat-card .stat-value{font-size:1.8rem;font-weight:700;color:#1b4332;}
-.stat-card.gold{border-left-color:#b5833a;}
-.stat-card.gold .stat-value{color:#b5833a;}
+/* ---- CARDS / SHADOWS ---- */
+.card{background:var(--white);border-radius:12px;box-shadow:var(--card-shadow);}
+.card-16{background:var(--white);border-radius:16px;box-shadow:var(--card-shadow);}
 
-/* ALERTS */
-.alerts-section{margin-bottom:28px;}
-.alerts-section h2{font-size:1.1rem;color:#1b4332;margin-bottom:12px;font-weight:600;}
-.alert-card{background:#fff7e6;border:1px solid #f0a500;border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
-.alert-card .alert-icon{font-size:1.4rem;}
-.alert-card .alert-info strong{color:#7a5000;font-size:0.95rem;}
-.alert-card .alert-info p{color:#a06b00;font-size:0.82rem;margin-top:2px;}
+/* ---- GREETING HERO ---- */
+.greeting-hero{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 60%,var(--primary-mid) 100%);border-radius:16px;padding:28px 32px;color:var(--white);display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.greeting-text{font-size:22px;font-weight:700;letter-spacing:-.3px;}
+.greeting-date{font-size:13px;color:rgba(255,255,255,.75);margin-top:5px;}
+.greeting-icon{font-size:48px;opacity:.6;}
 
-/* TABLE */
-.table-wrap{overflow-x:auto;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07);margin-bottom:24px;}
-table{width:100%;border-collapse:collapse;min-width:500px;}
-table th{background:#1b4332;color:#fff;padding:11px 14px;text-align:left;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
-table td{padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:0.88rem;color:#333;}
-table tr:last-child td{border-bottom:none;}
-table tr:nth-child(even) td{background:#f9fdf9;}
-table tr:hover td{background:#eef6f0;}
-.row-warning td{background:#fff7e6 !important;}
-.row-warning:hover td{background:#ffecc9 !important;}
+/* ---- KPI STAT CARDS ---- */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--white);border-radius:12px;padding:20px 18px;box-shadow:var(--card-shadow);border-left:4px solid var(--primary-light);display:flex;align-items:center;gap:14px;transition:transform .15s;}
+.stat-card:hover{transform:translateY(-2px);}
+.stat-icon-circle{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.stat-text .stat-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary);}
+.stat-text .stat-value{font-size:28px;font-weight:800;color:var(--text-primary);line-height:1.1;margin-top:4px;}
+.stat-text .stat-sub{font-size:11px;color:var(--text-secondary);margin-top:3px;}
 
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:none;border-radius:7px;cursor:pointer;font-size:0.85rem;font-weight:500;transition:opacity 0.2s;}
-.btn:hover{opacity:0.85;}
-.btn-primary{background:#2d6a4f;color:#fff;}
-.btn-danger{background:#c0392b;color:#fff;}
-.btn-secondary{background:#6c757d;color:#fff;}
-.btn-warning{background:#f0a500;color:#fff;}
-.btn-sm{padding:5px 10px;font-size:0.8rem;}
+/* ---- DASHBOARD ROW 2 ---- */
+.dash-row2{display:grid;grid-template-columns:60fr 40fr;gap:16px;margin-bottom:24px;}
+.section-card{background:var(--white);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;}
+.section-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.section-card-header .sc-title{font-size:15px;font-weight:700;color:var(--text-primary);}
+.section-card-header .sc-sub{font-size:11px;color:var(--text-secondary);margin-top:2px;}
 
-/* SETTINGS TABS */
-.tab-nav{display:flex;gap:4px;margin-bottom:20px;border-bottom:2px solid #e0e0e0;flex-wrap:wrap;}
-.tab-btn{padding:9px 18px;background:none;border:none;cursor:pointer;font-size:0.9rem;color:#666;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
-.tab-btn.active{color:#1b4332;border-bottom-color:#2d6a4f;font-weight:600;}
+/* ---- ACTIVITY FEED ---- */
+.activity-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.activity-item:last-child{border-bottom:none;}
+.act-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--white);flex-shrink:0;}
+.act-name{font-size:13px;font-weight:600;color:var(--text-primary);}
+.act-desc{font-size:12px;color:var(--text-secondary);margin-top:2px;}
+.act-time{font-size:11px;color:var(--text-secondary);white-space:nowrap;}
+
+/* ---- TOP WORKERS ---- */
+.top-worker-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.top-worker-row:last-child{border-bottom:none;}
+.rank-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.rank-1{background:#c9924a;color:#fff;}
+.rank-2{background:#94a3b8;color:#fff;}
+.rank-3{background:#c97d4a;color:#fff;}
+.rank-other{background:#e2e8f0;color:var(--text-secondary);}
+.tw-name{font-size:13px;font-weight:600;color:var(--text-primary);flex:1;}
+.tw-count{font-size:12px;font-weight:700;color:var(--primary);margin-right:8px;}
+.mini-bar-wrap{width:60px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.mini-bar{height:100%;background:linear-gradient(90deg,var(--primary-mid),var(--primary-light));border-radius:3px;}
+
+/* ---- CYCLE ALERTS ---- */
+.alerts-card{background:var(--white);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;margin-bottom:24px;}
+.alerts-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.alerts-title{font-size:15px;font-weight:700;color:var(--text-primary);}
+.alerts-sub{font-size:11px;color:var(--text-secondary);}
+.count-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--warning);color:var(--white);font-size:11px;font-weight:700;}
+.alert-items-row{display:flex;flex-wrap:wrap;gap:12px;}
+.alert-chip{background:linear-gradient(135deg,#fef3e2,#fef9ec);border:1px solid #fcd34d;border-radius:12px;padding:14px 18px;min-width:200px;flex:1;}
+.alert-chip .af-name{font-size:15px;font-weight:700;color:#92400e;}
+.alert-chip .af-worker{font-size:12px;color:#a16207;margin-top:3px;}
+.alert-chip .af-days{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-top:8px;}
+.alert-days-red{background:#fef2f2;color:var(--danger);}
+.alert-days-amber{background:#fffbeb;color:var(--warning);}
+.alert-ready{font-size:11px;color:#b45309;margin-top:4px;font-weight:600;}
+.alerts-ok{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;font-size:13px;color:#166534;font-weight:500;}
+
+/* ---- ASSIGNMENT OVERVIEW TABLE ---- */
+.table-card{background:var(--white);border-radius:16px;box-shadow:var(--card-shadow);margin-bottom:24px;overflow:hidden;}
+.table-card-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);}
+.table-card-title{font-size:15px;font-weight:700;color:var(--text-primary);}
+.table-card-sub{font-size:11px;color:var(--text-secondary);margin-top:3px;}
+table{width:100%;border-collapse:collapse;}
+table thead tr{background:var(--primary-dark);}
+table thead th{padding:11px 14px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.85);}
+table tbody tr{border-bottom:1px solid var(--border);}
+table tbody tr:last-child{border-bottom:none;}
+table tbody tr:nth-child(even) td{background:#f8fafc;}
+table tbody tr:hover td{background:#f0fdf4;}
+table tbody td{padding:11px 14px;font-size:13px;color:var(--text-primary);}
+.overflow-x{overflow-x:auto;}
+
+/* ---- DAYS CHIPS ---- */
+.days-chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;}
+.days-green{background:#dcfce7;color:#166534;}
+.days-amber{background:#fef9c3;color:#854d0e;}
+.days-red{background:#fee2e2;color:#991b1b;}
+
+/* ---- STATUS PILL ---- */
+.status-pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;}
+.status-active{background:#dcfce7;color:#166534;}
+.status-inactive{background:#fee2e2;color:#991b1b;}
+
+/* ---- WAGES SUMMARY CARDS ---- */
+.wages-summary-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.wages-sum-card{background:var(--white);border-radius:12px;box-shadow:var(--card-shadow);padding:20px;border-top:4px solid var(--primary-light);}
+.wages-sum-card.blue-top{border-top-color:#3b82f6;}
+.wages-sum-card.red-top{border-top-color:var(--danger);}
+.wscard-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text-secondary);}
+.wscard-value{font-size:26px;font-weight:800;color:var(--text-primary);margin-top:8px;}
+
+/* ---- SECTION HEADER ROW ---- */
+.sec-header-row{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 14px;flex-wrap:wrap;gap:10px;}
+.sec-header-left .sec-title{font-size:15px;font-weight:700;color:var(--text-primary);}
+.sec-header-left .sec-sub{font-size:11px;color:var(--text-secondary);margin-top:2px;}
+.sec-header-right{display:flex;align-items:center;gap:10px;}
+.search-wrap{position:relative;}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-size:12px;}
+.search-wrap input{padding:8px 10px 8px 30px;border:1.5px solid var(--border);border-radius:7px;font-size:12px;font-family:inherit;width:180px;}
+.search-wrap input:focus{outline:none;border-color:var(--primary-mid);}
+
+/* ---- BUTTONS ---- */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;transition:transform .12s,box-shadow .12s;text-decoration:none;}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.12);}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-mid));color:var(--white);}
+.btn-gold{background:linear-gradient(135deg,#b8742a,var(--gold));color:var(--white);}
+.btn-danger{background:var(--danger);color:var(--white);}
+.btn-secondary{background:#e2e8f0;color:var(--text-primary);}
+.btn-sm{padding:6px 11px;font-size:12px;}
+.btn-icon{background:none;border:none;cursor:pointer;padding:5px 7px;border-radius:6px;font-size:14px;color:var(--text-secondary);transition:background .15s;font-family:inherit;}
+.btn-icon:hover{background:var(--border);}
+.btn-icon.danger{color:var(--danger);}
+.btn-icon.danger:hover{background:#fee2e2;}
+
+/* ---- BALANCE DUE ---- */
+.balance-chip{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;background:#fee2e2;color:#991b1b;}
+.balance-zero{color:var(--success);}
+
+/* ---- REPORTS FILTER BAR ---- */
+.filter-card{background:var(--white);border-radius:12px;box-shadow:var(--card-shadow);padding:18px 20px;margin-bottom:20px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;}
+.filter-group{display:flex;flex-direction:column;gap:5px;}
+.filter-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);}
+.filter-group input{padding:9px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:13px;font-family:inherit;}
+.filter-group input:focus{outline:none;border-color:var(--primary-mid);}
+
+/* ---- TAB NAV ---- */
+.tab-nav{display:flex;gap:6px;padding:4px;background:var(--border);border-radius:10px;width:fit-content;margin-bottom:20px;}
+.tab-btn{padding:9px 18px;background:none;border:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--text-secondary);border-radius:7px;font-family:inherit;transition:all .15s;}
+.tab-btn.active{background:linear-gradient(135deg,var(--primary),var(--primary-mid));color:var(--white);font-weight:600;}
 .tab-pane{display:none;}
 .tab-pane.active{display:block;}
 
-/* MODALS */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;align-items:center;justify-content:center;}
-.modal-overlay.open{display:flex;}
-.modal-box{background:#fff;border-radius:14px;padding:28px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,0.25);}
-.modal-box h3{font-size:1.15rem;color:#1b4332;margin-bottom:20px;font-weight:700;}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+/* ---- RATE TAB ---- */
+.rate-center-card{max-width:400px;background:var(--white);border-radius:16px;box-shadow:var(--card-shadow);padding:32px;text-align:center;}
+.rate-icon-circle{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-mid));display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--white);margin:0 auto 18px;}
+.rate-title{font-size:18px;font-weight:700;color:var(--text-primary);}
+.rate-sub{font-size:12px;color:var(--text-secondary);margin-top:5px;margin-bottom:22px;}
+.rate-input-row{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:18px;}
+.rate-prefix{padding:11px 14px;background:var(--bg);font-size:18px;font-weight:700;color:var(--primary);border-right:1.5px solid var(--border);}
+.rate-input-row input{flex:1;padding:11px 14px;border:none;font-size:20px;font-weight:700;color:var(--text-primary);font-family:inherit;}
+.rate-input-row input:focus{outline:none;}
 
-/* FORM */
+/* ---- FORM ROWS ---- */
 .form-row{margin-bottom:14px;}
-.form-row label{display:block;font-size:0.82rem;font-weight:600;color:#333;margin-bottom:5px;}
-.form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;}
-.form-row input:focus,.form-row select:focus{outline:none;border-color:#2d6a4f;}
-.form-row input[readonly]{background:#f5f5f5;color:#666;}
+.form-row label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);margin-bottom:6px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:var(--white);color:var(--text-primary);transition:border-color .18s,box-shadow .18s;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--primary-mid);box-shadow:0 0 0 3px rgba(45,106,79,.1);}
+.form-row input[readonly]{background:#f8fafc;color:var(--text-secondary);}
 
-/* TOAST */
-#toastContainer{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
-.toast{padding:12px 20px;border-radius:9px;color:#fff;font-size:0.88rem;font-weight:500;min-width:220px;box-shadow:0 4px 12px rgba(0,0,0,0.2);animation:slideIn 0.3s ease;}
-.toast.success{background:#2d6a4f;}
-.toast.error{background:#c0392b;}
-.toast.info{background:#1b4332;}
-@keyframes slideIn{from{transform:translateX(120%);opacity:0;}to{transform:translateX(0);opacity:1;}}
-@keyframes fadeOut{from{opacity:1;}to{opacity:0;}}
+/* ---- MODALS ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+@keyframes modalIn{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-box{background:var(--white);border-radius:16px;padding:32px;width:480px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);animation:modalIn .22s ease;}
+.modal-box h3{font-size:17px;font-weight:700;color:var(--text-primary);border-left:4px solid var(--primary);padding-left:12px;margin-bottom:22px;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;}
 
-/* SECTION HEADER */
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
-.section-header h2{font-size:1.05rem;color:#1b4332;font-weight:600;}
+/* ---- TOAST ---- */
+#toastContainer{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+@keyframes toastIn{from{transform:translateX(120%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes toastOut{from{opacity:1;}to{opacity:0;transform:translateX(60px);}}
+.toast{background:var(--white);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:12px 16px;min-width:240px;display:flex;align-items:center;gap:10px;animation:toastIn .3s ease;border-left:4px solid var(--primary);pointer-events:all;}
+.toast.success{border-left-color:var(--success);}
+.toast.error{border-left-color:var(--danger);}
+.toast.info{border-left-color:#3b82f6;}
+.toast-icon{font-size:15px;}
+.toast.success .toast-icon{color:var(--success);}
+.toast.error .toast-icon{color:var(--danger);}
+.toast.info .toast-icon{color:#3b82f6;}
+.toast-msg{font-size:13px;font-weight:500;color:var(--text-primary);flex:1;}
+.toast-progress{position:absolute;bottom:0;left:0;height:3px;background:currentColor;border-radius:0 0 0 12px;animation:drain 3.5s linear forwards;}
+@keyframes drain{from{width:100%;}to{width:0;}}
 
-/* BADGE */
-.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;}
-.badge-success{background:#d4edda;color:#155724;}
-.badge-warning{background:#fff3cd;color:#856404;}
-.badge-danger{background:#f8d7da;color:#721c24;}
+/* ---- WORKER FARM CARDS ---- */
+.farm-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-bottom:24px;}
+.farm-card{background:var(--white);border-radius:14px;box-shadow:var(--card-shadow);overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.farm-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.1);}
+.farm-card-band{height:8px;background:linear-gradient(90deg,var(--primary),var(--primary-light));}
+.farm-card-body{padding:18px;}
+.farm-card-name{font-size:18px;font-weight:700;color:var(--primary);margin-bottom:4px;}
+.farm-card-village{font-size:12px;color:var(--text-secondary);}
+.farm-card-village i{color:var(--gold);margin-right:4px;}
+.farm-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;}
+.farm-stat-item{background:var(--bg);border-radius:8px;padding:10px 12px;}
+.farm-stat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);}
+.farm-stat-value{font-size:16px;font-weight:700;color:var(--text-primary);margin-top:3px;}
+.farm-stat-value.red-val{color:var(--danger);}
+.progress-section{margin-bottom:14px;}
+.progress-label{font-size:11px;color:var(--text-secondary);margin-bottom:5px;}
+.prog-bar-wrap{background:#e2e8f0;border-radius:6px;height:7px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary-mid),var(--primary-light));border-radius:6px;transition:width .5s;}
+.farm-log-section{border-top:1px solid var(--border);padding-top:14px;}
+.farm-log-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);margin-bottom:8px;}
+.farm-log-row{display:flex;gap:8px;}
+.farm-log-row input{flex:1;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;}
+.farm-log-row input:focus{outline:none;border-color:var(--primary-mid);}
+.logged-chip{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;font-size:12px;font-weight:600;color:#166534;}
 
-/* FILTER ROW */
-.filter-row{display:flex;gap:12px;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;}
-.filter-row .form-row{margin-bottom:0;}
+/* ---- LOG SECTION (QUICK LOG) ---- */
+.quick-log-card{background:var(--white);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;margin-bottom:24px;}
+.quick-log-title{font-size:15px;font-weight:700;color:var(--text-primary);display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.quick-log-sub{font-size:12px;color:var(--text-secondary);margin-bottom:16px;}
+.other-fields{display:none;margin-top:12px;padding:14px;background:#f8fafc;border-radius:8px;border:1px solid var(--border);}
 
-/* WORKER FARM CARDS */
-.farm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:24px;}
-.farm-card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #2d6a4f;}
-.farm-card h3{color:#1b4332;font-size:1rem;margin-bottom:10px;}
-.farm-card .fc-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:4px 0;border-bottom:1px solid #f0f0f0;}
-.farm-card .fc-row:last-child{border-bottom:none;}
-.farm-card .fc-label{color:#666;}
-.farm-card .fc-value{font-weight:600;color:#1b4332;}
+/* ---- MY EARNINGS HERO ---- */
+.earnings-hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary),var(--primary-mid));border-radius:16px;padding:28px 32px;color:var(--white);display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:24px;}
+.eh-name{font-size:16px;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:8px;}
+.eh-trees{font-size:52px;font-weight:800;line-height:1;}
+.eh-trees-label{font-size:14px;color:rgba(255,255,255,.7);margin-top:4px;margin-bottom:16px;}
+.eh-balance{font-size:20px;font-weight:700;padding:8px 20px;border-radius:12px;}
+.eh-balance.balance-owe{background:rgba(239,68,68,.2);color:#fca5a5;}
+.eh-balance.balance-clear{background:rgba(34,197,94,.2);color:#86efac;}
 
-/* LOG SECTION */
-.log-section{background:#fff;border-radius:12px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin-bottom:24px;}
-.log-section h2{font-size:1.05rem;color:#1b4332;font-weight:600;margin-bottom:16px;}
-.other-fields{display:none;margin-top:12px;padding:14px;background:#f9fdf9;border-radius:8px;border:1px solid #d0e8d8;}
+/* ---- EMPTY STATES ---- */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 20px;text-align:center;}
+.empty-icon{font-size:52px;color:var(--primary-light);margin-bottom:14px;}
+.empty-title{font-size:16px;font-weight:700;color:var(--text-primary);}
+.empty-sub{font-size:13px;color:var(--text-secondary);margin-top:5px;}
 
-/* EMPTY STATE */
-.empty-state{text-align:center;padding:48px 20px;color:#666;}
-.empty-state .es-icon{font-size:3rem;margin-bottom:12px;}
-.empty-state p{font-size:1rem;}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-  .sidebar{transform:translateX(-100%);transition:transform 0.3s;}
-  .sidebar.open{transform:translateX(0);}
-  .main-content{margin-left:0;padding:20px 16px;padding-top:60px;}
-  .hamburger{display:block;}
-  .stats-grid{grid-template-columns:repeat(2,1fr);}
-}
-
-.rate-box{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.07);max-width:360px;}
-.balance-due{color:#c0392b;font-weight:700;}
-.payment-btn{padding:5px 12px;background:#2d6a4f;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:0.82rem;}
-.action-btns{display:flex;gap:6px;}
-
-/* PROGRESS BAR */
-.progress-wrap{background:#e0e0e0;border-radius:8px;height:8px;overflow:hidden;margin-top:6px;}
-.progress-bar{height:100%;background:linear-gradient(90deg,#2d6a4f,#40916c);border-radius:8px;transition:width 0.5s;}
-
-/* INFO PANEL */
-.info-panel{background:linear-gradient(135deg,#eaf4ee,#d4edda);border:1px solid #b7dfc5;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:0.88rem;color:#1b4332;}
-.info-panel strong{font-weight:700;}
-
-/* SUMMARY BAR */
-.summary-bar{display:flex;gap:16px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px;}
-.summary-item{display:flex;flex-direction:column;min-width:100px;}
-.summary-item .s-label{font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:0.4px;}
-.summary-item .s-val{font-size:1.1rem;font-weight:700;color:#1b4332;margin-top:2px;}
-.summary-item .s-val.gold{color:#b5833a;}
-.summary-item .s-val.red{color:#c0392b;}
-
-/* DIVIDER */
-.divider{border:none;border-top:1px solid #e8e8e8;margin:20px 0;}
-
-/* PILL */
-.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.76rem;font-weight:600;background:#e8f5ee;color:#1b4332;margin-left:4px;}
-
-/* HELP TEXT */
-.help-text{font-size:0.78rem;color:#888;margin-top:4px;}
-
-/* TOOLTIP */
-[data-tip]{position:relative;cursor:help;}
-[data-tip]::after{content:attr(data-tip);position:absolute;bottom:120%;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:4px 10px;border-radius:6px;font-size:0.76rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;z-index:999;}
-[data-tip]:hover::after{opacity:1;}
-
-/* SPINNER */
-.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px;}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-/* INLINE FORM */
-.inline-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;}
-.inline-form .form-row{margin-bottom:0;flex:1;min-width:140px;}
-
-/* CARD GRID 2-COL */
-.card-grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:24px;}
-.info-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
-.info-card h4{color:#1b4332;font-size:0.95rem;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px;}
-.info-card p{font-size:0.85rem;color:#555;line-height:1.6;}
-
-/* STATUS INDICATORS */
-.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
-.status-dot.green{background:#2d6a4f;}
-.status-dot.red{background:#c0392b;}
-.status-dot.orange{background:#f0a500;}
-
-/* NOTIFICATION BANNER */
-.notif-banner{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:0.87rem;color:#856404;display:flex;align-items:center;gap:10px;}
-.notif-banner.success{background:#d4edda;border-color:#28a745;color:#155724;}
-.notif-banner.error{background:#f8d7da;border-color:#dc3545;color:#721c24;}
-
-/* ICON BUTTON */
-.icon-btn{background:none;border:none;cursor:pointer;padding:5px;border-radius:5px;font-size:1rem;transition:background 0.15s;}
-.icon-btn:hover{background:#f0f0f0;}
-
-/* SEARCH INPUT */
-.search-input-wrap{position:relative;display:inline-block;}
-.search-input-wrap input{padding-left:30px;border:1.5px solid #ddd;border-radius:7px;padding-top:8px;padding-bottom:8px;font-size:0.88rem;}
-.search-input-wrap::before{content:'🔍';position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:0.85rem;}
-
-/* SKELETON LOADER */
-.skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:6px;height:16px;margin:6px 0;}
-@keyframes shimmer{from{background-position:200% 0;}to{background-position:-200% 0;}}
-
-/* FOOTER NOTE */
-.footer-note{text-align:center;font-size:0.76rem;color:#aaa;padding:16px 0 8px;}
-
-/* HOVER SCALE */
-.stat-card{transition:transform 0.15s;}
-.stat-card:hover{transform:translateY(-2px);}
-.farm-card{transition:transform 0.15s,box-shadow 0.15s;}
-.farm-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.12);}
-
-/* RESPONSIVE TABLE LABELS */
-@media(max-width:600px){
-  table th:nth-child(4),table td:nth-child(4){display:none;}
-  .stats-grid{grid-template-columns:1fr 1fr;}
-}
-
-/* PRINT */
+/* ---- PRINT ---- */
 @media print{
-  .sidebar,.hamburger,.btn,.modal-overlay,.filter-row button{display:none!important;}
-  .main-content{margin-left:0!important;padding:0!important;}
-  table{font-size:0.8rem;}
+  .sidebar,.hamburger,.btn,.modal-overlay{display:none!important;}
+  .main-content{margin-left:0!important;}
+}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .dash-row2{grid-template-columns:1fr;}
+  .wages-summary-row{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .3s;}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;}
+  .hamburger{display:block;}
+  .page-wrapper{padding:20px 14px;padding-top:60px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .greeting-hero{padding:20px;}
+}
+@media(max-width:500px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .wages-summary-row{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
-
 <div id="toastContainer"></div>
 
-<!-- LOGIN -->
+<!-- ==================== LOGIN ==================== -->
 <div id="loginScreen">
-  <div class="login-box">
-    <div class="login-logo">
-      <img src="logo.png" alt="Logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'"/>
-      <div id="logoFallback" class="fallback-icon" style="display:none">🌿</div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo-row">
+        <img src="logo.png" alt="Logo" id="loginLogoImg" onerror="document.getElementById('loginLogoImg').style.display='none';document.getElementById('loginLogoFallback').style.display='flex'"/>
+        <div id="loginLogoFallback" class="login-logo-fallback" style="display:none">🌿</div>
+        <div class="login-brand">Sri Kuzhali Traders</div>
+        <div class="login-tagline">Nature in Every Trade</div>
+      </div>
+      <div class="login-heading">Welcome Back</div>
+      <div class="login-sub">Sign in to manage your coconut harvest operations</div>
+      <div class="lf-group">
+        <label>Username</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="username"/>
+        </div>
+      </div>
+      <div class="lf-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+        </div>
+      </div>
+      <button class="btn-login-main" onclick="doLogin()">
+        <i class="fa-solid fa-right-to-bracket"></i> Sign In
+      </button>
+      <div id="loginError"></div>
     </div>
-    <div class="login-title">Sri Kuzhali Traders</div>
-    <div class="login-tagline">Nature in Every Trade</div>
-    <div class="form-group">
-      <label>Username</label>
-      <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"/>
-    </div>
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
-    </div>
-    <button class="btn-login" onclick="doLogin()">Login</button>
-    <div id="loginError"></div>
+    <div class="login-footer">© 2025 Sri Kuzhali Traders. All rights reserved.</div>
   </div>
 </div>
 
-<!-- APP -->
+<!-- ==================== APP ==================== -->
 <div id="appScreen">
-  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <button class="hamburger" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
 
   <!-- SIDEBAR -->
   <div class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="brand">🌿 Sri Kuzhali Traders</div>
-      <div class="sub">Nature in Every Trade</div>
+    <div class="sidebar-logo">
+      <img src="logo.png" alt="Logo" id="sidebarLogoImg" onerror="document.getElementById('sidebarLogoImg').style.display='none';document.getElementById('sidebarLogoFallback').style.display='flex'"/>
+      <div id="sidebarLogoFallback" class="sidebar-logo-fallback" style="display:none">🌿</div>
+      <div class="sidebar-brand-text">
+        <div class="brand-name">Sri Kuzhali Traders</div>
+        <div class="brand-tagline">Nature in Every Trade</div>
+      </div>
     </div>
-    <div class="sidebar-user">Logged in as: <span id="sidebarUsername"></span></div>
-    <nav id="sidebarNav"></nav>
-    <div class="sidebar-footer">
-      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user-block">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" id="sidebarAvatar"></div>
+        <div>
+          <div class="sidebar-user-name" id="sidebarUsername"></div>
+          <span class="sidebar-role-badge" id="sidebarRoleBadge"></span>
+        </div>
+      </div>
+      <button class="btn-logout-sidebar" onclick="doLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
     </div>
   </div>
 
-  <!-- MAIN -->
+  <!-- MAIN CONTENT -->
   <div class="main-content" id="mainContent">
+    <div class="page-wrapper">
 
-    <!-- OWNER: Dashboard -->
-    <div class="page" id="page-dashboard">
-      <div class="page-header"><h1>📊 Dashboard</h1><p>Overview of your coconut harvest operations</p></div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-label">Total Farmers</div><div class="stat-value" id="statFarmers">-</div></div>
-        <div class="stat-card"><div class="stat-label">Total Trees</div><div class="stat-value" id="statTrees">-</div></div>
-        <div class="stat-card"><div class="stat-label">Total Workers</div><div class="stat-value" id="statWorkers">-</div></div>
-        <div class="stat-card"><div class="stat-label">Trees Cut Today</div><div class="stat-value" id="statToday">-</div></div>
-        <div class="stat-card"><div class="stat-label">Trees Cut This Week</div><div class="stat-value" id="statWeek">-</div></div>
-        <div class="stat-card gold"><div class="stat-label">Revenue This Week</div><div class="stat-value" id="statRevenue">-</div></div>
-      </div>
-      <div class="alerts-section" id="cycleAlerts">
-        <h2>⏰ Cycle Alerts</h2>
-        <div id="alertsContainer"><p style="color:#888;font-size:0.9rem;">Loading...</p></div>
-      </div>
-    </div>
+      <!-- ===== OWNER: DASHBOARD ===== -->
+      <div class="page" id="page-dashboard">
+        <div class="page-top-bar">
+          <div class="page-title-group">
+            <div class="page-title"><i class="fa-solid fa-chart-line" style="color:var(--primary-mid);margin-right:8px"></i>Dashboard</div>
+            <div class="page-sub">Overview of your coconut harvest operations</div>
+          </div>
+          <div class="page-top-bar-right">
+            <div class="top-date" id="dashDate"></div>
+            <div class="top-greeting" id="dashGreeting"></div>
+          </div>
+        </div>
 
-    <!-- OWNER: Wages -->
-    <div class="page" id="page-wages">
-      <div class="page-header"><h1>💰 Wages</h1><p>Worker earnings and payment history</p></div>
-      <div class="section-header">
-        <h2>Worker Wages Summary</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Worker</th><th>Trees Cut</th><th>Earnings</th><th>Total Paid</th><th>Balance Due</th><th>Action</th></tr></thead>
-          <tbody id="wagesTable"></tbody>
-        </table>
-      </div>
-      <div class="section-header">
-        <h2>Payment History</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Worker</th><th>Amount</th><th>Date</th><th>Note</th><th>Action</th></tr></thead>
-          <tbody id="paymentsTable"></tbody>
-        </table>
-      </div>
-    </div>
+        <div class="greeting-hero" id="greetingHero">
+          <div>
+            <div class="greeting-text" id="greetingText">Good morning, Owner 🌴</div>
+            <div class="greeting-date" id="greetingDateFull"></div>
+          </div>
+          <div class="greeting-icon">🥥</div>
+        </div>
 
-    <!-- OWNER: Reports -->
-    <div class="page" id="page-reports">
-      <div class="page-header"><h1>📋 Reports</h1><p>Cutting logs and financial summary</p></div>
-      <div class="filter-row">
-        <div class="form-row"><label>From</label><input type="date" id="reportFrom"/></div>
-        <div class="form-row"><label>To</label><input type="date" id="reportTo"/></div>
-        <button class="btn btn-primary" onclick="loadReports()">🔍 Search</button>
-        <button class="btn btn-secondary" onclick="clearReports()">✕ Clear</button>
-      </div>
-      <div class="stats-grid" id="reportCards" style="max-width:720px;">
-        <div class="stat-card"><div class="stat-label">Trees Cut</div><div class="stat-value" id="rTreesCut">-</div></div>
-        <div class="stat-card gold"><div class="stat-label">Earnings</div><div class="stat-value" id="rEarnings">-</div></div>
-        <div class="stat-card"><div class="stat-label">Paid</div><div class="stat-value" id="rPaid">-</div></div>
-        <div class="stat-card"><div class="stat-label">Balance</div><div class="stat-value" id="rBalance">-</div></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Date</th><th>Worker</th><th>Farmer</th><th>Trees Cut</th></tr></thead>
-          <tbody id="reportTable"></tbody>
-        </table>
-      </div>
-    </div>
+        <!-- KPI Row -->
+        <div class="stats-grid">
+          <div class="stat-card" style="border-left-color:#40916c;">
+            <div class="stat-icon-circle" style="background:#f0fdf4;color:#40916c;"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-text"><div class="stat-label">Total Farmers</div><div class="stat-value" id="statFarmers">-</div><div class="stat-sub">Registered farmers</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#2d6a4f;">
+            <div class="stat-icon-circle" style="background:#ecfdf5;color:#2d6a4f;"><i class="fa-solid fa-tree"></i></div>
+            <div class="stat-text"><div class="stat-label">Total Trees</div><div class="stat-value" id="statTrees">-</div><div class="stat-sub">Across all farms</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#1a4731;">
+            <div class="stat-icon-circle" style="background:#f0fdf4;color:#1a4731;"><i class="fa-solid fa-hard-hat"></i></div>
+            <div class="stat-text"><div class="stat-label">Total Workers</div><div class="stat-value" id="statWorkers">-</div><div class="stat-sub">Active workforce</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#c9924a;">
+            <div class="stat-icon-circle" style="background:var(--gold-light);color:var(--gold);"><i class="fa-solid fa-scissors"></i></div>
+            <div class="stat-text"><div class="stat-label">Trees Cut Today</div><div class="stat-value" id="statToday">-</div><div class="stat-sub">Updated live</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#f59e0b;">
+            <div class="stat-icon-circle" style="background:#fffbeb;color:#f59e0b;"><i class="fa-solid fa-calendar-week"></i></div>
+            <div class="stat-text"><div class="stat-label">Trees Cut This Week</div><div class="stat-value" id="statWeek">-</div><div class="stat-sub">Last 7 days</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#22c55e;">
+            <div class="stat-icon-circle" style="background:#f0fdf4;color:#22c55e;"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="stat-text"><div class="stat-label">Revenue This Week</div><div class="stat-value" id="statRevenue">-</div><div class="stat-sub" id="statRevenueSub">@ ₹0/tree</div></div>
+          </div>
+        </div>
 
-    <!-- OWNER: Settings -->
-    <div class="page" id="page-settings">
-      <div class="page-header"><h1>⚙️ Settings</h1><p>Manage rates, farmers, workers, and assignments</p></div>
-      <div class="tab-nav">
-        <button class="tab-btn active" onclick="switchTab('tab-rate',this)">Rate</button>
-        <button class="tab-btn" onclick="switchTab('tab-farmers',this)">Manage Farmers</button>
-        <button class="tab-btn" onclick="switchTab('tab-labour',this)">Manage Labour</button>
-        <button class="tab-btn" onclick="switchTab('tab-assignments',this)">Assignments</button>
-      </div>
+        <!-- Activity + Top Workers -->
+        <div class="dash-row2">
+          <div class="section-card">
+            <div class="section-card-header">
+              <div><div class="sc-title"><i class="fa-solid fa-bolt" style="color:var(--gold);margin-right:6px"></i>Recent Activity</div><div class="sc-sub">Latest cutting activity</div></div>
+            </div>
+            <div id="activityFeed"></div>
+          </div>
+          <div class="section-card">
+            <div class="section-card-header">
+              <div><div class="sc-title"><i class="fa-solid fa-trophy" style="color:var(--gold);margin-right:6px"></i>Top Workers</div><div class="sc-sub">This week's leaders</div></div>
+            </div>
+            <div id="topWorkersList"></div>
+          </div>
+        </div>
 
-      <!-- Rate Tab -->
-      <div class="tab-pane active" id="tab-rate">
-        <div class="rate-box">
-          <h3 style="color:#1b4332;margin-bottom:16px;">Rate Per Tree (₹)</h3>
-          <div class="form-row"><label>Rate (₹)</label><input type="number" id="rateInput" min="1" step="0.5"/></div>
-          <button class="btn btn-primary" onclick="saveRate()">💾 Save Rate</button>
+        <!-- Cycle Alerts -->
+        <div class="alerts-card">
+          <div class="alerts-header">
+            <i class="fa-solid fa-bell" style="color:var(--warning);font-size:16px"></i>
+            <div>
+              <div class="alerts-title">Cycle Alerts <span class="count-badge" id="alertsCountBadge">0</span></div>
+              <div class="alerts-sub">Assignments ≥ 55 days since last cut</div>
+            </div>
+          </div>
+          <div id="alertsContainer"></div>
+        </div>
+
+        <!-- Assignment Overview -->
+        <div class="table-card">
+          <div class="table-card-header">
+            <div class="table-card-title"><i class="fa-solid fa-table" style="color:var(--primary-mid);margin-right:8px"></i>Assignment Overview</div>
+            <div class="table-card-sub">Last 10 active assignments</div>
+          </div>
+          <div class="overflow-x">
+            <table>
+              <thead><tr><th>Farmer</th><th>Worker</th><th>Start Date</th><th>Days Elapsed</th><th>Trees</th><th>Status</th></tr></thead>
+              <tbody id="dashAssignmentsTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Manage Farmers Tab -->
-      <div class="tab-pane" id="tab-farmers">
-        <div class="section-header">
-          <h2>Farmers List</h2>
-          <button class="btn btn-primary" onclick="openFarmerModal()">➕ Add Farmer</button>
+      <!-- ===== OWNER: WAGES ===== -->
+      <div class="page" id="page-wages">
+        <div class="page-top-bar">
+          <div class="page-title-group">
+            <div class="page-title"><i class="fa-solid fa-coins" style="color:var(--gold);margin-right:8px"></i>Wages</div>
+            <div class="page-sub">Worker earnings and payment management</div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Village</th><th>Trees</th><th>Notes</th><th>Actions</th></tr></thead>
-            <tbody id="farmersTable"></tbody>
-          </table>
+        <div class="wages-summary-row">
+          <div class="wages-sum-card">
+            <div class="wscard-label"><i class="fa-solid fa-coins" style="color:var(--primary-light);margin-right:5px"></i>Total Earnings</div>
+            <div class="wscard-value" id="wagesTotalEarnings">-</div>
+          </div>
+          <div class="wages-sum-card blue-top">
+            <div class="wscard-label"><i class="fa-solid fa-check-circle" style="color:#3b82f6;margin-right:5px"></i>Total Paid</div>
+            <div class="wscard-value" id="wagesTotalPaid">-</div>
+          </div>
+          <div class="wages-sum-card red-top">
+            <div class="wscard-label"><i class="fa-solid fa-clock" style="color:var(--danger);margin-right:5px"></i>Balance Due</div>
+            <div class="wscard-value" id="wagesTotalBalance">-</div>
+          </div>
+        </div>
+        <div class="table-card" style="margin-bottom:24px;">
+          <div class="sec-header-row">
+            <div class="sec-header-left"><div class="sec-title">Worker Wages</div><div class="sec-sub">Earnings, paid & balance per worker</div></div>
+          </div>
+          <div class="overflow-x">
+            <table>
+              <thead><tr><th>Worker</th><th>Trees Cut</th><th>Rate</th><th>Earnings</th><th>Paid</th><th>Balance</th><th>Action</th></tr></thead>
+              <tbody id="wagesTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="sec-header-row">
+            <div class="sec-header-left"><div class="sec-title">Payment History</div><div class="sec-sub">All recorded payments</div></div>
+          </div>
+          <div class="overflow-x">
+            <table>
+              <thead><tr><th>Worker</th><th>Amount</th><th>Date</th><th>Note</th><th>Action</th></tr></thead>
+              <tbody id="paymentsTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Manage Labour Tab -->
-      <div class="tab-pane" id="tab-labour">
-        <div class="section-header">
-          <h2>Labour List</h2>
-          <button class="btn btn-primary" onclick="openWorkerModal()">➕ Add Labour</button>
+      <!-- ===== OWNER: REPORTS ===== -->
+      <div class="page" id="page-reports">
+        <div class="page-top-bar">
+          <div class="page-title-group">
+            <div class="page-title"><i class="fa-solid fa-chart-bar" style="color:var(--primary-mid);margin-right:8px"></i>Reports</div>
+            <div class="page-sub">Harvest logs and financial summary</div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Username</th><th>Phone</th><th>Actions</th></tr></thead>
-            <tbody id="workersTable"></tbody>
-          </table>
+        <div class="filter-card">
+          <div class="filter-group"><label>From Date</label><input type="date" id="reportFrom"/></div>
+          <div class="filter-group"><label>To Date</label><input type="date" id="reportTo"/></div>
+          <button class="btn btn-primary" onclick="loadReports()"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          <button class="btn btn-secondary" onclick="clearReports()"><i class="fa-solid fa-xmark"></i> Clear</button>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+          <div class="stat-card" style="border-left-color:var(--primary-light);">
+            <div class="stat-text"><div class="stat-label">Trees Cut</div><div class="stat-value" id="rTreesCut">-</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--gold);">
+            <div class="stat-text"><div class="stat-label">Earnings</div><div class="stat-value" id="rEarnings">-</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#3b82f6;">
+            <div class="stat-text"><div class="stat-label">Paid</div><div class="stat-value" id="rPaid">-</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--danger);">
+            <div class="stat-text"><div class="stat-label">Balance</div><div class="stat-value" id="rBalance">-</div></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="overflow-x">
+            <table>
+              <thead><tr><th>Date</th><th>Worker</th><th>Farmer</th><th>Trees Cut</th></tr></thead>
+              <tbody id="reportTable"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Assignments Tab -->
-      <div class="tab-pane" id="tab-assignments">
-        <div class="section-header">
-          <h2>Assignments</h2>
-          <button class="btn btn-primary" onclick="openAssignmentModal()">➕ Add Assignment</button>
+      <!-- ===== OWNER: SETTINGS ===== -->
+      <div class="page" id="page-settings">
+        <div class="page-top-bar">
+          <div class="page-title-group">
+            <div class="page-title"><i class="fa-solid fa-gear" style="color:var(--primary-mid);margin-right:8px"></i>Settings</div>
+            <div class="page-sub">Manage rates, farmers, workers, and assignments</div>
+          </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Farmer</th><th>Worker</th><th>Start Date</th><th>Trees</th><th>Days</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="assignmentsTable"></tbody>
-          </table>
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab('tab-rate',this)">Rate</button>
+          <button class="tab-btn" onclick="switchTab('tab-farmers',this)">Manage Farmers</button>
+          <button class="tab-btn" onclick="switchTab('tab-labour',this)">Manage Labour</button>
+          <button class="tab-btn" onclick="switchTab('tab-assignments',this)">Assignments</button>
         </div>
-      </div>
-    </div>
 
-    <!-- WORKER: My Farms -->
-    <div class="page" id="page-myfarms">
-      <div class="page-header"><h1>🌴 My Farms</h1><p>Your active assignments and tree count logging</p></div>
-      <div id="farmCardsContainer" class="farm-cards"></div>
-      <div id="noFarmsMsg" class="empty-state" style="display:none;">
-        <div class="es-icon">🌴</div>
-        <p>No active assignments. Contact the owner.</p>
-      </div>
-      <div class="log-section" id="logSection" style="display:none;">
-        <h2>📝 Log Tree Count</h2>
-        <div class="form-row">
-          <label>Select Farmer / Assignment</label>
-          <select id="logFarmerSelect" onchange="onLogFarmerChange()">
-            <option value="">-- Select --</option>
-          </select>
+        <!-- RATE TAB -->
+        <div class="tab-pane active" id="tab-rate">
+          <div class="rate-center-card">
+            <div class="rate-icon-circle"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="rate-title">Rate Per Tree</div>
+            <div class="rate-sub">Set the payment rate per coconut tree harvested</div>
+            <div class="rate-input-row">
+              <div class="rate-prefix">₹</div>
+              <input type="number" id="rateInput" min="1" step="0.5" placeholder="0"/>
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="saveRate()"><i class="fa-solid fa-floppy-disk"></i> Save Rate</button>
+          </div>
         </div>
-        <div class="other-fields" id="otherFields">
-          <div class="form-row"><label>Farmer Name</label><input type="text" id="otherFarmerName" placeholder="Enter farmer name"/></div>
-          <div class="form-row"><label>Village / Place</label><input type="text" id="otherVillage" placeholder="Enter village/place"/></div>
-          <div class="form-row"><label>Tree Count</label><input type="number" id="otherTreeCount" min="0" placeholder="Total trees"/></div>
-        </div>
-        <div class="form-row" style="margin-top:12px;">
-          <label>Trees Cut Today</label>
-          <input type="number" id="logTreesCut" min="1" placeholder="Number of trees cut"/>
-        </div>
-        <button class="btn btn-primary" onclick="logTrees()">✅ Log Tree Count</button>
-      </div>
-    </div>
 
-    <!-- WORKER: My Earnings -->
-    <div class="page" id="page-myearnings">
-      <div class="page-header"><h1>💵 My Earnings</h1><p>Your total earnings and payment summary</p></div>
-      <div class="stats-grid" style="max-width:720px;">
-        <div class="stat-card"><div class="stat-label">Trees Cut Total</div><div class="stat-value" id="myTreesCut">-</div></div>
-        <div class="stat-card gold"><div class="stat-label">Total Earnings</div><div class="stat-value" id="myEarnings">-</div></div>
-        <div class="stat-card"><div class="stat-label">Total Paid</div><div class="stat-value" id="myPaid">-</div></div>
-        <div class="stat-card"><div class="stat-label">Balance Due</div><div class="stat-value" id="myBalance">-</div></div>
-      </div>
-    </div>
+        <!-- FARMERS TAB -->
+        <div class="tab-pane" id="tab-farmers">
+          <div class="table-card">
+            <div class="sec-header-row">
+              <div class="sec-header-left"><div class="sec-title">Farmers List</div><div class="sec-sub">Manage registered farmers</div></div>
+              <div class="sec-header-right">
+                <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="farmerSearch" placeholder="Search farmers..." oninput="filterTable('farmerSearch','farmersTable')"/></div>
+                <button class="btn btn-primary btn-sm" onclick="openFarmerModal()"><i class="fa-solid fa-plus"></i> Add Farmer</button>
+              </div>
+            </div>
+            <div class="overflow-x">
+              <table>
+                <thead><tr><th>Farmer</th><th>Village</th><th>Trees</th><th>Notes</th><th>Actions</th></tr></thead>
+                <tbody id="farmersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
 
+        <!-- LABOUR TAB -->
+        <div class="tab-pane" id="tab-labour">
+          <div class="table-card">
+            <div class="sec-header-row">
+              <div class="sec-header-left"><div class="sec-title">Labour List</div><div class="sec-sub">Manage registered workers</div></div>
+              <div class="sec-header-right">
+                <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="labourSearch" placeholder="Search workers..." oninput="filterTable('labourSearch','workersTable')"/></div>
+                <button class="btn btn-primary btn-sm" onclick="openWorkerModal()"><i class="fa-solid fa-plus"></i> Add Labour</button>
+              </div>
+            </div>
+            <div class="overflow-x">
+              <table>
+                <thead><tr><th>Worker</th><th>Username</th><th>Phone</th><th>Actions</th></tr></thead>
+                <tbody id="workersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ASSIGNMENTS TAB -->
+        <div class="tab-pane" id="tab-assignments">
+          <div class="table-card">
+            <div class="sec-header-row">
+              <div class="sec-header-left"><div class="sec-title">Assignments</div><div class="sec-sub">Farm-worker assignments</div></div>
+              <div class="sec-header-right">
+                <button class="btn btn-primary btn-sm" onclick="openAssignmentModal()"><i class="fa-solid fa-plus"></i> Add Assignment</button>
+              </div>
+            </div>
+            <div class="overflow-x">
+              <table>
+                <thead><tr><th>Farmer</th><th>Worker</th><th>Start Date</th><th>Trees</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="assignmentsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== WORKER: MY FARMS ===== -->
+      <div class="page" id="page-myfarms">
+        <div class="page-top-bar">
+          <div class="page-title-group">
+            <div class="page-title"><i class="fa-solid fa-tree" style="color:var(--primary-mid);margin-right:8px"></i>My Farms</div>
+            <div class="page-sub">Your active assignments and harvest logging</div>
+          </div>
+        </div>
+        <div id="farmCardsContainer" class="farm-cards-grid"></div>
+        <div id="noFarmsMsg" style="display:none;" class="empty-state">
+          <i class="fa-solid fa-tree empty-icon"></i>
+          <div class="empty-title">No Active Assignments</div>
+          <div class="empty-sub">Contact the owner to get assigned to a farm</div>
+        </div>
+        <div class="quick-log-card" id="logSection" style="display:none;">
+          <div class="quick-log-title"><i class="fa-solid fa-bolt" style="color:var(--gold)"></i>Quick Log</div>
+          <div class="quick-log-sub">Log harvest without a specific assignment card</div>
+          <div class="form-row">
+            <label>Select Farmer / Assignment</label>
+            <select id="logFarmerSelect" onchange="onLogFarmerChange()">
+              <option value="">-- Select --</option>
+            </select>
+          </div>
+          <div class="other-fields" id="otherFields">
+            <div class="form-row"><label>Farmer Name</label><input type="text" id="otherFarmerName" placeholder="Enter farmer name"/></div>
+            <div class="form-row"><label>Village / Place</label><input type="text" id="otherVillage" placeholder="Enter village/place"/></div>
+            <div class="form-row"><label>Tree Count</label><input type="number" id="otherTreeCount" min="0" placeholder="Total trees"/></div>
+          </div>
+          <div class="form-row">
+            <label>Trees Cut Today</label>
+            <input type="number" id="logTreesCut" min="1" placeholder="Number of trees cut today"/>
+          </div>
+          <button class="btn btn-primary" onclick="logTrees()"><i class="fa-solid fa-check"></i> Log Cut</button>
+        </div>
+      </div>
+
+      <!-- ===== WORKER: MY EARNINGS ===== -->
+      <div class="page" id="page-myearnings">
+        <div class="page-top-bar">
+          <div class="page-title-group">
+            <div class="page-title"><i class="fa-solid fa-wallet" style="color:var(--gold);margin-right:8px"></i>My Earnings</div>
+            <div class="page-sub">Your total earnings and payment summary</div>
+          </div>
+        </div>
+        <div class="earnings-hero">
+          <div class="eh-name" id="earningsWorkerName">Worker</div>
+          <div class="eh-trees" id="myTreesCut">-</div>
+          <div class="eh-trees-label">trees harvested</div>
+          <div class="eh-balance balance-clear" id="myBalance">₹0 Balance</div>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px;">
+          <div class="stat-card" style="border-left-color:var(--primary-light);">
+            <div class="stat-text"><div class="stat-label">Trees Cut</div><div class="stat-value" id="myTreesCutCard">-</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--gold);">
+            <div class="stat-text"><div class="stat-label">Total Earnings</div><div class="stat-value" id="myEarnings">-</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:#3b82f6;">
+            <div class="stat-text"><div class="stat-label">Total Paid</div><div class="stat-value" id="myPaid">-</div></div>
+          </div>
+          <div class="stat-card" style="border-left-color:var(--danger);">
+            <div class="stat-text"><div class="stat-label">Balance Due</div><div class="stat-value" id="myBalanceCard">-</div></div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="sec-header-row">
+            <div class="sec-header-left"><div class="sec-title">My Recent Logs</div><div class="sec-sub">Last 10 harvest logs</div></div>
+          </div>
+          <div class="overflow-x">
+            <table>
+              <thead><tr><th>Date</th><th>Farmer</th><th>Trees Cut</th><th>Earned</th></tr></thead>
+              <tbody id="myLogsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-wrapper -->
   </div><!-- /main-content -->
 </div><!-- /appScreen -->
 
-<!-- MODALS -->
+<!-- ==================== MODALS ==================== -->
 
 <!-- Farmer Modal -->
 <div class="modal-overlay" id="farmerModal">
   <div class="modal-box">
     <h3 id="farmerModalTitle">Add Farmer</h3>
-    <div class="form-row"><label>Name *</label><input type="text" id="fName"/></div>
-    <div class="form-row"><label>Village</label><input type="text" id="fVillage"/></div>
-    <div class="form-row"><label>Tree Count</label><input type="number" id="fTreeCount" min="0"/></div>
-    <div class="form-row"><label>Notes</label><textarea id="fNotes" rows="2" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;"></textarea></div>
+    <div class="form-row"><label>Farmer Name *</label><input type="text" id="fName" placeholder="Full name"/></div>
+    <div class="form-row"><label>Village</label><input type="text" id="fVillage" placeholder="Village or town"/></div>
+    <div class="form-row"><label>Tree Count</label><input type="number" id="fTreeCount" min="0" placeholder="Number of trees"/></div>
+    <div class="form-row"><label>Notes</label><textarea id="fNotes" rows="2" placeholder="Optional notes..."></textarea></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('farmerModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveFarmer()">Save</button>
+      <button class="btn btn-primary" onclick="saveFarmer()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
     </div>
   </div>
 </div>
@@ -489,13 +782,16 @@ table tr:hover td{background:#eef6f0;}
 <div class="modal-overlay" id="workerModal">
   <div class="modal-box">
     <h3 id="workerModalTitle">Add Labour</h3>
-    <div class="form-row"><label>Name</label><input type="text" id="wName"/></div>
-    <div class="form-row"><label>Username *</label><input type="text" id="wUsername"/></div>
-    <div class="form-row"><label>Phone</label><input type="text" id="wPhone"/></div>
-    <div class="form-row"><label>Password <span id="wPasswordHint" style="font-size:0.75rem;color:#666;">(required for new)</span></label><input type="password" id="wPassword"/></div>
+    <div class="form-row"><label>Name</label><input type="text" id="wName" placeholder="Full name"/></div>
+    <div class="form-row"><label>Username *</label><input type="text" id="wUsername" placeholder="Login username"/></div>
+    <div class="form-row"><label>Phone</label><input type="text" id="wPhone" placeholder="Phone number"/></div>
+    <div class="form-row">
+      <label>Password <span id="wPasswordHint" style="font-size:11px;color:var(--text-secondary);font-weight:400;">(required for new)</span></label>
+      <input type="password" id="wPassword" placeholder="Set password"/>
+    </div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('workerModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveWorker()">Save</button>
+      <button class="btn btn-primary" onclick="saveWorker()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
     </div>
   </div>
 </div>
@@ -504,13 +800,13 @@ table tr:hover td{background:#eef6f0;}
 <div class="modal-overlay" id="assignmentModal">
   <div class="modal-box">
     <h3>Add Assignment</h3>
-    <div class="form-row"><label>Farmer *</label><select id="aFarmer" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;"></select></div>
-    <div class="form-row"><label>Worker *</label><select id="aWorker" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;"></select></div>
+    <div class="form-row"><label>Farmer *</label><select id="aFarmer"></select></div>
+    <div class="form-row"><label>Worker *</label><select id="aWorker"></select></div>
     <div class="form-row"><label>Start Date *</label><input type="date" id="aStartDate"/></div>
-    <div class="form-row"><label>Trees Assigned</label><input type="number" id="aTreesAssigned" min="0"/></div>
+    <div class="form-row"><label>Trees Assigned</label><input type="number" id="aTreesAssigned" min="0" placeholder="Number of trees"/></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('assignmentModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveAssignment()">Save</button>
+      <button class="btn btn-primary" onclick="saveAssignment()"><i class="fa-solid fa-floppy-disk"></i> Save</button>
     </div>
   </div>
 </div>
@@ -521,46 +817,86 @@ table tr:hover td{background:#eef6f0;}
     <h3>Record Payment</h3>
     <div class="form-row"><label>Worker</label><input type="text" id="pWorkerName" readonly/></div>
     <input type="hidden" id="pWorkerId"/>
-    <div class="form-row"><label>Amount (₹) *</label><input type="number" id="pAmount" min="1"/></div>
+    <div class="form-row"><label>Amount (₹) *</label><input type="number" id="pAmount" min="1" placeholder="Payment amount"/></div>
     <div class="form-row"><label>Date *</label><input type="date" id="pDate"/></div>
     <div class="form-row"><label>Note</label><input type="text" id="pNote" placeholder="Optional note"/></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="closeModal('paymentModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="savePayment()">Save</button>
+      <button class="btn btn-gold" onclick="savePayment()"><i class="fa-solid fa-check"></i> Save Payment</button>
     </div>
   </div>
 </div>
-
 <script>
 // ===================== STATE =====================
 let currentUser = null;
-let farmersCache = [];
-let workersCache = [];
-let assignmentsCache = [];
-let editingFarmerId = null;
-let editingWorkerId = null;
+let farmersCache = [], workersCache = [], assignmentsCache = [];
+let editingFarmerId = null, editingWorkerId = null;
 
 // ===================== UTILITY =====================
 function todayISO() {
   const d = new Date();
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 }
 
 function daysBetween(dateStr) {
-  const start = new Date(dateStr);
-  const now = new Date();
-  return Math.floor((now - start) / 86400000);
+  if (!dateStr) return 0;
+  return Math.floor((new Date() - new Date(dateStr)) / 86400000);
 }
 
-function fmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+function fmt(n) { return '₹' + Number(n||0).toLocaleString('en-IN'); }
+function fmtNum(n) { return Number(n||0).toLocaleString('en-IN'); }
+
+function fmtDate(str) {
+  if (!str) return '-';
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d = new Date(str);
+  if (isNaN(d)) return str;
+  return String(d.getDate()).padStart(2,'0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function timeAgo(str) {
+  if (!str) return '';
+  const diff = Math.floor((Date.now() - new Date(str)) / 60000);
+  if (diff < 2) return 'just now';
+  if (diff < 60) return diff + 'm ago';
+  const h = Math.floor(diff/60);
+  if (h < 24) return h + 'h ago';
+  return Math.floor(h/24) + 'd ago';
+}
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function fullDate() {
+  const d = new Date();
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return String(d.getDate()).padStart(2,'0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function avatarColor(name) {
+  const colors = ['#1a4731','#2d6a4f','#40916c','#c9924a','#3b82f6','#8b5cf6','#ec4899'];
+  let h = 0;
+  for (let i = 0; i < (name||'').length; i++) h = (h + name.charCodeAt(i)) % colors.length;
+  return colors[h];
+}
+
+function initials(name) {
+  if (!name) return '?';
+  return name.trim().split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+}
 
 function showToast(msg, type='info') {
   const c = document.getElementById('toastContainer');
   const t = document.createElement('div');
   t.className = 'toast ' + type;
-  t.textContent = msg;
+  const icons = { success:'fa-circle-check', error:'fa-circle-xmark', info:'fa-circle-info' };
+  t.innerHTML = `<i class="fa-solid ${icons[type]||icons.info} toast-icon"></i><span class="toast-msg">${msg}</span>`;
   c.appendChild(t);
-  setTimeout(() => { t.style.animation = 'fadeOut 0.4s forwards'; setTimeout(() => t.remove(), 400); }, 2800);
+  setTimeout(() => { t.style.animation = 'toastOut .4s forwards'; setTimeout(() => t.remove(), 400); }, 3500);
 }
 
 function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -581,14 +917,12 @@ function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
 }
 
-// Close sidebar when clicking outside on mobile
-document.addEventListener('click', e => {
-  const sb = document.getElementById('sidebar');
-  const hb = document.querySelector('.hamburger');
-  if (window.innerWidth <= 768 && sb.classList.contains('open')) {
-    if (!sb.contains(e.target) && e.target !== hb) sb.classList.remove('open');
-  }
-});
+function filterTable(inputId, tableId) {
+  const q = document.getElementById(inputId).value.toLowerCase();
+  document.querySelectorAll('#' + tableId + ' tr').forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
 
 // ===================== API =====================
 async function apiFetch(url, options = {}, skipRedirect = false) {
@@ -607,8 +941,8 @@ async function apiFetch(url, options = {}, skipRedirect = false) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Request failed');
     return data;
-  } catch (e) {
-    if (!skipRedirect) showToast(e.message, 'error');
+  } catch(e) {
+    if (!skipRedirect) showToast(e.message || 'Network error', 'error');
     return null;
   }
 }
@@ -630,9 +964,9 @@ async function doLogin() {
   const password = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
   errEl.textContent = '';
-  if (!username || !password) { errEl.textContent = 'Please enter username and password'; return; }
-  const data = await apiFetch('/api/auth/login', { method: 'POST', body: { username, password } }, true);
-  if (!data) { errEl.textContent = 'Invalid username or password'; return; }
+  if (!username || !password) { errEl.textContent = 'Please enter username and password.'; return; }
+  const data = await apiFetch('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) }, true);
+  if (!data) { errEl.textContent = 'Invalid username or password.'; return; }
   currentUser = data;
   document.getElementById('loginPassword').value = '';
   showAppScreen();
@@ -660,34 +994,41 @@ async function init() {
 // ===================== NAV =====================
 function setupNav() {
   const nav = document.getElementById('sidebarNav');
-  document.getElementById('sidebarUsername').textContent = currentUser.name || currentUser.username;
+  const name = currentUser.name || currentUser.username;
+  document.getElementById('sidebarUsername').textContent = name;
+  const av = document.getElementById('sidebarAvatar');
+  av.textContent = initials(name);
+  av.style.background = currentUser.role === 'owner' ? '#c9924a' : '#40916c';
+  const rb = document.getElementById('sidebarRoleBadge');
+  rb.textContent = currentUser.role === 'owner' ? 'Owner' : 'Worker';
+  rb.className = 'sidebar-role-badge ' + (currentUser.role === 'owner' ? 'role-owner' : 'role-worker');
+
   if (currentUser.role === 'owner') {
     nav.innerHTML = `
-      <a onclick="showPage('dashboard')" id="nav-dashboard"><span class="nav-icon">📊</span>Dashboard</a>
-      <a onclick="showPage('wages')" id="nav-wages"><span class="nav-icon">💰</span>Wages</a>
-      <a onclick="showPage('reports')" id="nav-reports"><span class="nav-icon">📋</span>Reports</a>
-      <a onclick="showPage('settings')" id="nav-settings"><span class="nav-icon">⚙️</span>Settings</a>
+      <div class="nav-item" onclick="showPage('dashboard')" id="nav-dashboard"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></div>
+      <div class="nav-item" onclick="showPage('wages')" id="nav-wages"><i class="fa-solid fa-coins"></i><span>Wages</span></div>
+      <div class="nav-item" onclick="showPage('reports')" id="nav-reports"><i class="fa-solid fa-chart-bar"></i><span>Reports</span></div>
+      <div class="nav-item" onclick="showPage('settings')" id="nav-settings"><i class="fa-solid fa-gear"></i><span>Settings</span></div>
     `;
   } else {
     nav.innerHTML = `
-      <a onclick="showPage('myfarms')" id="nav-myfarms"><span class="nav-icon">🌴</span>My Farms</a>
-      <a onclick="showPage('myearnings')" id="nav-myearnings"><span class="nav-icon">💵</span>My Earnings</a>
+      <div class="nav-item" onclick="showPage('myfarms')" id="nav-myfarms"><i class="fa-solid fa-tree"></i><span>My Farms</span></div>
+      <div class="nav-item" onclick="showPage('myearnings')" id="nav-myearnings"><i class="fa-solid fa-wallet"></i><span>My Earnings</span></div>
     `;
   }
 }
 
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(a => a.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   const navEl = document.getElementById('nav-' + name);
   if (navEl) navEl.classList.add('active');
   if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
-  // Load data for page
   if (name === 'dashboard') loadDashboard();
   else if (name === 'wages') loadWages();
-  else if (name === 'reports') { loadReports(); }
-  else if (name === 'settings') { loadRate(); }
+  else if (name === 'reports') loadReports();
+  else if (name === 'settings') loadRate();
   else if (name === 'myfarms') loadMyFarms();
   else if (name === 'myearnings') loadMyEarnings();
 }
@@ -699,6 +1040,16 @@ function loadInitialPage() {
 
 // ===================== DASHBOARD =====================
 async function loadDashboard() {
+  // Setup greeting
+  const gr = document.getElementById('greetingText');
+  if (gr) gr.textContent = greeting() + ', Owner 🌴';
+  const gd = document.getElementById('greetingDateFull');
+  if (gd) gd.textContent = fullDate();
+  const dd = document.getElementById('dashDate');
+  if (dd) dd.textContent = fullDate();
+  const dg = document.getElementById('dashGreeting');
+  if (dg) dg.textContent = greeting();
+
   const [farmers, workers, todayData, weekData, assignments] = await Promise.all([
     apiFetch('/api/farmers'),
     apiFetch('/api/workers'),
@@ -707,40 +1058,141 @@ async function loadDashboard() {
     apiFetch('/api/assignments')
   ]);
   const rateData = await apiFetch('/api/settings/rate');
-  const rate = rateData ? rateData.ratePerTree : 15;
+  const rate = rateData ? rateData.ratePerTree : 0;
+
   if (farmers) {
-    document.getElementById('statFarmers').textContent = farmers.length;
-    document.getElementById('statTrees').textContent = farmers.reduce((s,f) => s + (f.treeCount||0), 0);
+    document.getElementById('statFarmers').textContent = fmtNum(farmers.length);
+    document.getElementById('statTrees').textContent = fmtNum(farmers.reduce((s,f)=>s+(f.treeCount||0),0));
   }
-  if (workers) document.getElementById('statWorkers').textContent = workers.length;
-  if (todayData) document.getElementById('statToday').textContent = todayData.total;
+  if (workers) document.getElementById('statWorkers').textContent = fmtNum(workers.length);
+  if (todayData) document.getElementById('statToday').textContent = fmtNum(todayData.total);
   if (weekData) {
-    document.getElementById('statWeek').textContent = weekData.total;
+    document.getElementById('statWeek').textContent = fmtNum(weekData.total);
     document.getElementById('statRevenue').textContent = fmt(weekData.total * rate);
+    const sub = document.getElementById('statRevenueSub');
+    if (sub) sub.textContent = '@ ₹' + fmtNum(rate) + '/tree';
   }
-  // Cycle alerts
+
+  assignmentsCache = assignments || [];
+
+  // Load logs for activity feed and top workers
+  const logs = await apiFetch('/api/logs');
+  renderActivityFeed(logs, assignments);
+  renderTopWorkers(logs, workers);
+  renderCycleAlerts(assignments);
+  renderDashAssignments(assignments);
+}
+
+function renderActivityFeed(logs, assignments) {
+  const container = document.getElementById('activityFeed');
+  if (!container) return;
+  if (!logs || logs.length === 0) {
+    container.innerHTML = '<div class="empty-state" style="padding:30px"><i class="fa-solid fa-tree empty-icon" style="font-size:36px"></i><div class="empty-title" style="font-size:14px">No activity yet</div></div>';
+    return;
+  }
+  const recent = [...logs].reverse().slice(0, 8);
+  container.innerHTML = recent.map(log => {
+    const wName = log.workerId ? (log.workerId.name || log.workerId.username || 'Worker') : 'Worker';
+    const fName = log.farmerId ? (log.farmerId.name || 'Farm') : 'Farm';
+    const color = avatarColor(wName);
+    const ago = timeAgo(log.createdAt || log.date);
+    return `<div class="activity-item">
+      <div class="act-avatar" style="background:${color}">${initials(wName)}</div>
+      <div style="flex:1">
+        <div class="act-name">${wName}</div>
+        <div class="act-desc">cut <strong>${fmtNum(log.treesCut)}</strong> trees at <strong>${fName}</strong></div>
+      </div>
+      <div class="act-time">${ago}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderTopWorkers(logs, workers) {
+  const container = document.getElementById('topWorkersList');
+  if (!container) return;
+  if (!logs || logs.length === 0) {
+    container.innerHTML = '<div class="empty-state" style="padding:20px"><div class="empty-sub">No logs this week</div></div>';
+    return;
+  }
+  const sevenDaysAgo = Date.now() - 7 * 86400000;
+  const weekLogs = logs.filter(l => new Date(l.createdAt || l.date) >= sevenDaysAgo);
+  const totals = {};
+  weekLogs.forEach(l => {
+    const wid = l.workerId ? (l.workerId._id || l.workerId) : 'unknown';
+    const wName = l.workerId ? (l.workerId.name || l.workerId.username || wid) : 'Worker';
+    if (!totals[wid]) totals[wid] = { name: wName, count: 0 };
+    totals[wid].count += (l.treesCut || 0);
+  });
+  const sorted = Object.values(totals).sort((a,b) => b.count - a.count).slice(0, 5);
+  if (sorted.length === 0) {
+    container.innerHTML = '<div class="empty-state" style="padding:20px"><div class="empty-sub">No activity this week</div></div>';
+    return;
+  }
+  const max = sorted[0].count || 1;
+  const rankClass = ['rank-1','rank-2','rank-3','rank-other','rank-other'];
+  container.innerHTML = sorted.map((w, i) => {
+    const pct = Math.round((w.count / max) * 100);
+    return `<div class="top-worker-row">
+      <div class="rank-badge ${rankClass[i]}">${i+1}</div>
+      <div class="tw-name">${w.name}</div>
+      <div class="tw-count">${fmtNum(w.count)}</div>
+      <div class="mini-bar-wrap"><div class="mini-bar" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderCycleAlerts(assignments) {
   const container = document.getElementById('alertsContainer');
-  if (assignments && assignments.length > 0) {
-    const alerts = assignments.filter(a => a.status === 'active' && daysBetween(a.startDate) >= 55);
-    if (alerts.length === 0) {
-      container.innerHTML = '<p style="color:#2d6a4f;font-size:0.9rem;">✅ No cycle alerts at this time.</p>';
-    } else {
-      container.innerHTML = alerts.map(a => {
-        const days = daysBetween(a.startDate);
-        const fName = a.farmerId ? a.farmerId.name : 'Unknown';
-        const wName = a.workerId ? (a.workerId.name || a.workerId.username) : 'Unknown';
-        return `<div class="alert-card">
-          <div class="alert-icon">⚠</div>
-          <div class="alert-info">
-            <strong>${fName} — ${wName}</strong>
-            <p>${days} days since last cut. Ready for next harvest cycle.</p>
-          </div>
-        </div>`;
-      }).join('');
-    }
-  } else {
-    container.innerHTML = '<p style="color:#888;font-size:0.9rem;">No assignments found.</p>';
+  const badge = document.getElementById('alertsCountBadge');
+  if (!container) return;
+  if (!assignments || assignments.length === 0) {
+    if (badge) badge.textContent = '0';
+    container.innerHTML = '<div class="alerts-ok"><i class="fa-solid fa-circle-check" style="color:var(--success);font-size:18px"></i>All assignments within safe cycle range ✓</div>';
+    return;
   }
+  const alerts = assignments.filter(a => a.status === 'active' && daysBetween(a.startDate) >= 55);
+  if (badge) badge.textContent = alerts.length;
+  if (alerts.length === 0) {
+    container.innerHTML = '<div class="alerts-ok"><i class="fa-solid fa-circle-check" style="color:var(--success);font-size:18px"></i>All assignments within safe cycle range ✓</div>';
+    return;
+  }
+  container.innerHTML = '<div class="alert-items-row">' + alerts.map(a => {
+    const days = daysBetween(a.startDate);
+    const fName = a.farmerId ? a.farmerId.name : 'Unknown Farm';
+    const wName = a.workerId ? (a.workerId.name || a.workerId.username) : 'Unknown Worker';
+    const daysClass = days >= 60 ? 'alert-days-red' : 'alert-days-amber';
+    return `<div class="alert-chip">
+      <div class="af-name">${fName}</div>
+      <div class="af-worker"><i class="fa-solid fa-hard-hat" style="font-size:11px;margin-right:4px"></i>${wName}</div>
+      <span class="af-days ${daysClass}">${days} days</span>
+      <div class="alert-ready">⚠ Ready for Next Cut</div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function renderDashAssignments(assignments) {
+  const tb = document.getElementById('dashAssignmentsTable');
+  if (!tb) return;
+  const active = (assignments || []).filter(a => a.status === 'active').slice(0, 10);
+  if (active.length === 0) {
+    tb.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--text-secondary)">No assignments found</td></tr>';
+    return;
+  }
+  tb.innerHTML = active.map(a => {
+    const days = daysBetween(a.startDate);
+    const chipClass = days >= 55 ? 'days-red' : (days >= 30 ? 'days-amber' : 'days-green');
+    const fName = a.farmerId ? a.farmerId.name : '-';
+    const wName = a.workerId ? (a.workerId.name || a.workerId.username) : '-';
+    const statusClass = a.status === 'active' ? 'status-active' : 'status-inactive';
+    return `<tr>
+      <td>${fName}</td>
+      <td>${wName}</td>
+      <td>${fmtDate(a.startDate)}</td>
+      <td><span class="days-chip ${chipClass}">${days}d</span></td>
+      <td>${fmtNum(a.treesAssigned||0)}</td>
+      <td><span class="status-pill ${statusClass}">${a.status}</span></td>
+    </tr>`;
+  }).join('');
 }
 
 // ===================== WAGES =====================
@@ -749,32 +1201,53 @@ async function loadWages() {
     apiFetch('/api/wages'),
     apiFetch('/api/payments')
   ]);
+
+  // Summary cards
+  if (wages) {
+    const totalEarnings = wages.reduce((s,w)=>s+(w.earnings||0),0);
+    const totalPaid = wages.reduce((s,w)=>s+(w.totalPaid||0),0);
+    const totalBalance = wages.reduce((s,w)=>s+(w.balance||0),0);
+    document.getElementById('wagesTotalEarnings').textContent = fmt(totalEarnings);
+    document.getElementById('wagesTotalPaid').textContent = fmt(totalPaid);
+    document.getElementById('wagesTotalBalance').textContent = fmt(totalBalance);
+  }
+
   const wt = document.getElementById('wagesTable');
   if (wages && wages.length > 0) {
-    wt.innerHTML = wages.map(w => `
-      <tr>
-        <td>${w.name || w.username}</td>
-        <td>${w.totalCut}</td>
+    const rateData = await apiFetch('/api/settings/rate');
+    const rate = rateData ? rateData.ratePerTree : 0;
+    wt.innerHTML = wages.map(w => {
+      const color = avatarColor(w.name || w.username);
+      const avHtml = `<div style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${color};color:#fff;font-size:12px;font-weight:700;margin-right:8px;">${initials(w.name||w.username)}</div>`;
+      const balHtml = w.balance > 0
+        ? `<span class="balance-chip">${fmt(w.balance)}</span>`
+        : `<span class="balance-zero">-</span>`;
+      return `<tr>
+        <td><div style="display:flex;align-items:center">${avHtml}${w.name||w.username}</div></td>
+        <td>${fmtNum(w.totalCut)}</td>
+        <td>₹${fmtNum(rate)}</td>
         <td>${fmt(w.earnings)}</td>
         <td>${fmt(w.totalPaid)}</td>
-        <td class="${w.balance > 0 ? 'balance-due' : ''}">${fmt(w.balance)}</td>
-        <td><button class="payment-btn" onclick="openPaymentModal('${w.workerId}','${w.name||w.username}')">Pay</button></td>
-      </tr>`).join('');
+        <td>${balHtml}</td>
+        <td><button class="btn btn-gold btn-sm" onclick="openPaymentModal('${w.workerId}','${(w.name||w.username).replace(/'/g,'')}')"><i class="fa-solid fa-money-bill"></i> Pay Now</button></td>
+      </tr>`;
+    }).join('');
   } else {
-    wt.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#888;padding:20px;">No workers found</td></tr>';
+    wt.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-secondary)">No workers found</td></tr>';
   }
+
   const pt = document.getElementById('paymentsTable');
   if (payments && payments.length > 0) {
     pt.innerHTML = payments.map(p => `
       <tr>
-        <td>${p.workerId ? (p.workerId.name || p.workerId.username) : '-'}</td>
+        <td>${p.workerId ? (p.workerId.name||p.workerId.username) : '-'}</td>
         <td>${fmt(p.amount)}</td>
-        <td>${p.date}</td>
-        <td>${p.note || '-'}</td>
-        <td><button class="btn btn-danger btn-sm" onclick="deletePayment('${p._id}')">🗑 Delete</button></td>
+        <td>${fmtDate(p.date)}</td>
+        <td>${p.note||'-'}</td>
+        <td><button class="btn-icon danger" onclick="deletePayment('${p._id}')"><i class="fa-solid fa-trash"></i></button></td>
       </tr>`).join('');
   } else {
-    pt.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;padding:20px;">No payments recorded</td></tr>';
+    pt.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-secondary)">No payments recorded</td></tr>';
   }
 }
 
@@ -794,7 +1267,7 @@ async function savePayment() {
   const note = document.getElementById('pNote').value;
   if (!amount || amount <= 0) { showToast('Enter a valid amount', 'error'); return; }
   if (!date) { showToast('Enter payment date', 'error'); return; }
-  const res = await apiFetch('/api/payments', { method: 'POST', body: { workerId, amount, date, note } });
+  const res = await apiFetch('/api/payments', { method: 'POST', body: JSON.stringify({ workerId, amount, date, note }) });
   if (res) { closeModal('paymentModal'); showToast('Payment recorded', 'success'); loadWages(); }
 }
 
@@ -811,15 +1284,15 @@ async function loadReports() {
   const url = '/api/reports' + (from && to ? '?from='+from+'&to='+to : '');
   const data = await apiFetch(url);
   if (!data) return;
-  document.getElementById('rTreesCut').textContent = data.totalCut;
+  document.getElementById('rTreesCut').textContent = fmtNum(data.totalCut);
   document.getElementById('rEarnings').textContent = fmt(data.totalEarnings);
   document.getElementById('rPaid').textContent = fmt(data.totalPaid);
   document.getElementById('rBalance').textContent = fmt(data.balance);
   const tb = document.getElementById('reportTable');
   if (data.detail && data.detail.length > 0) {
-    tb.innerHTML = data.detail.map(r => `<tr><td>${r.date}</td><td>${r.worker}</td><td>${r.farmer}</td><td>${r.treesCut}</td></tr>`).join('');
+    tb.innerHTML = data.detail.map(r => `<tr><td>${fmtDate(r.date)}</td><td>${r.worker}</td><td>${r.farmer}</td><td>${fmtNum(r.treesCut)}</td></tr>`).join('');
   } else {
-    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#888;padding:20px;">No records found</td></tr>';
+    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--text-secondary)">No records found</td></tr>';
   }
 }
 
@@ -838,8 +1311,8 @@ async function loadRate() {
 async function saveRate() {
   const v = Number(document.getElementById('rateInput').value);
   if (!v || v <= 0) { showToast('Enter a valid rate', 'error'); return; }
-  const res = await apiFetch('/api/settings/rate', { method: 'PUT', body: { ratePerTree: v } });
-  if (res) showToast('Rate saved', 'success');
+  const res = await apiFetch('/api/settings/rate', { method: 'PUT', body: JSON.stringify({ ratePerTree: v }) });
+  if (res) showToast('Rate saved successfully', 'success');
 }
 
 // ===================== SETTINGS — FARMERS =====================
@@ -850,17 +1323,17 @@ async function loadFarmers() {
   if (farmersCache.length > 0) {
     tb.innerHTML = farmersCache.map(f => `
       <tr>
-        <td>${f.name}</td>
+        <td><i class="fa-solid fa-leaf" style="color:var(--primary-light);margin-right:7px;font-size:12px"></i>${f.name}</td>
         <td>${f.village||'-'}</td>
-        <td>${f.treeCount||0}</td>
-        <td>${f.notes||'-'}</td>
-        <td class="action-btns">
-          <button class="btn btn-secondary btn-sm" onclick="openFarmerModal('${f._id}')">✏️ Edit</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteFarmer('${f._id}')">🗑 Delete</button>
+        <td>${fmtNum(f.treeCount||0)}</td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.notes||'-'}</td>
+        <td>
+          <button class="btn btn-secondary btn-sm" onclick="openFarmerModal('${f._id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+          <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="deleteFarmer('${f._id}')"><i class="fa-solid fa-trash"></i></button>
         </td>
       </tr>`).join('');
   } else {
-    tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;padding:20px;">No farmers found</td></tr>';
+    tb.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-secondary)">No farmers found</td></tr>';
   }
 }
 
@@ -875,10 +1348,8 @@ function openFarmerModal(id) {
     document.getElementById('fNotes').value = f.notes||'';
   } else {
     document.getElementById('farmerModalTitle').textContent = 'Add Farmer';
-    document.getElementById('fName').value = '';
-    document.getElementById('fVillage').value = '';
+    ['fName','fVillage','fNotes'].forEach(id => document.getElementById(id).value='');
     document.getElementById('fTreeCount').value = '';
-    document.getElementById('fNotes').value = '';
   }
   openModal('farmerModal');
 }
@@ -889,15 +1360,12 @@ async function saveFarmer() {
   const body = {
     name,
     village: document.getElementById('fVillage').value.trim(),
-    treeCount: Number(document.getElementById('fTreeCount').value) || 0,
+    treeCount: Number(document.getElementById('fTreeCount').value)||0,
     notes: document.getElementById('fNotes').value.trim()
   };
-  let res;
-  if (editingFarmerId) {
-    res = await apiFetch('/api/farmers/' + editingFarmerId, { method: 'PUT', body });
-  } else {
-    res = await apiFetch('/api/farmers', { method: 'POST', body });
-  }
+  const res = editingFarmerId
+    ? await apiFetch('/api/farmers/' + editingFarmerId, { method: 'PUT', body: JSON.stringify(body) })
+    : await apiFetch('/api/farmers', { method: 'POST', body: JSON.stringify(body) });
   if (res) {
     closeModal('farmerModal');
     showToast(editingFarmerId ? 'Farmer updated' : 'Farmer added', 'success');
@@ -917,18 +1385,21 @@ async function loadWorkers() {
   workersCache = data || [];
   const tb = document.getElementById('workersTable');
   if (workersCache.length > 0) {
-    tb.innerHTML = workersCache.map(w => `
-      <tr>
-        <td>${w.name||'-'}</td>
-        <td>${w.username}</td>
+    tb.innerHTML = workersCache.map(w => {
+      const color = avatarColor(w.name||w.username);
+      const avHtml = `<div style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:${color};color:#fff;font-size:12px;font-weight:700;margin-right:8px;">${initials(w.name||w.username)}</div>`;
+      return `<tr>
+        <td><div style="display:flex;align-items:center">${avHtml}${w.name||'-'}</div></td>
+        <td><code style="background:var(--bg);padding:2px 8px;border-radius:5px;font-size:12px;">@${w.username}</code></td>
         <td>${w.phone||'-'}</td>
-        <td class="action-btns">
-          <button class="btn btn-secondary btn-sm" onclick="openWorkerModal('${w._id}')">✏️ Edit</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteWorker('${w._id}')">🗑 Delete</button>
+        <td>
+          <button class="btn btn-secondary btn-sm" onclick="openWorkerModal('${w._id}')"><i class="fa-solid fa-pen"></i> Edit</button>
+          <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="deleteWorker('${w._id}')"><i class="fa-solid fa-trash"></i></button>
         </td>
-      </tr>`).join('');
+      </tr>`;
+    }).join('');
   } else {
-    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#888;padding:20px;">No workers found</td></tr>';
+    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--text-secondary)">No workers found</td></tr>';
   }
 }
 
@@ -941,33 +1412,29 @@ function openWorkerModal(id) {
     document.getElementById('wUsername').value = w.username;
     document.getElementById('wPhone').value = w.phone||'';
     document.getElementById('wPassword').value = '';
-    document.getElementById('wPasswordHint').textContent = '(leave blank to keep)';
+    document.getElementById('wPasswordHint').textContent = '(leave blank to keep current)';
   } else {
     document.getElementById('workerModalTitle').textContent = 'Add Labour';
-    document.getElementById('wName').value = '';
-    document.getElementById('wUsername').value = '';
-    document.getElementById('wPhone').value = '';
-    document.getElementById('wPassword').value = '';
+    ['wName','wUsername','wPhone','wPassword'].forEach(id => document.getElementById(id).value='');
     document.getElementById('wPasswordHint').textContent = '(required for new)';
   }
   openModal('workerModal');
 }
 
 async function saveWorker() {
-  const name = document.getElementById('wName').value.trim();
   const username = document.getElementById('wUsername').value.trim();
-  const phone = document.getElementById('wPhone').value.trim();
   const password = document.getElementById('wPassword').value;
   if (!username) { showToast('Username is required', 'error'); return; }
-  if (!editingWorkerId && !password) { showToast('Password is required', 'error'); return; }
-  const body = { name, username, phone };
+  if (!editingWorkerId && !password) { showToast('Password is required for new worker', 'error'); return; }
+  const body = {
+    name: document.getElementById('wName').value.trim(),
+    username,
+    phone: document.getElementById('wPhone').value.trim()
+  };
   if (password) body.password = password;
-  let res;
-  if (editingWorkerId) {
-    res = await apiFetch('/api/workers/' + editingWorkerId, { method: 'PUT', body });
-  } else {
-    res = await apiFetch('/api/workers', { method: 'POST', body });
-  }
+  const res = editingWorkerId
+    ? await apiFetch('/api/workers/' + editingWorkerId, { method: 'PUT', body: JSON.stringify(body) })
+    : await apiFetch('/api/workers', { method: 'POST', body: JSON.stringify(body) });
   if (res) {
     closeModal('workerModal');
     showToast(editingWorkerId ? 'Worker updated' : 'Worker added', 'success');
@@ -989,31 +1456,30 @@ async function loadAssignments() {
   if (assignmentsCache.length > 0) {
     tb.innerHTML = assignmentsCache.map(a => {
       const days = daysBetween(a.startDate);
-      const warn = days >= 55;
+      const chipClass = days >= 55 ? 'days-red' : (days >= 30 ? 'days-amber' : 'days-green');
       const fName = a.farmerId ? a.farmerId.name : '-';
       const wName = a.workerId ? (a.workerId.name || a.workerId.username) : '-';
-      return `<tr class="${warn ? 'row-warning' : ''}">
+      const statusClass = a.status === 'active' ? 'status-active' : 'status-inactive';
+      return `<tr>
         <td>${fName}</td>
         <td>${wName}</td>
-        <td>${a.startDate}</td>
-        <td>${a.treesAssigned||0}</td>
-        <td>${days} ${warn ? '<span class="badge badge-warning">⚠ Cycle</span>' : ''}</td>
-        <td><span class="badge ${a.status==='active'?'badge-success':'badge-danger'}">${a.status}</span></td>
-        <td><button class="btn btn-danger btn-sm" onclick="deleteAssignment('${a._id}')">🗑 Delete</button></td>
+        <td>${fmtDate(a.startDate)}</td>
+        <td>${fmtNum(a.treesAssigned||0)}</td>
+        <td><span class="days-chip ${chipClass}">${days}d</span></td>
+        <td><span class="status-pill ${statusClass}">${a.status}</span></td>
+        <td><button class="btn-icon danger" onclick="deleteAssignment('${a._id}')"><i class="fa-solid fa-trash"></i></button></td>
       </tr>`;
     }).join('');
   } else {
-    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#888;padding:20px;">No assignments found</td></tr>';
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--text-secondary)">No assignments found</td></tr>';
   }
 }
 
 async function openAssignmentModal() {
   const [farmers, workers] = await Promise.all([apiFetch('/api/farmers'), apiFetch('/api/workers')]);
-  const aFarmer = document.getElementById('aFarmer');
-  const aWorker = document.getElementById('aWorker');
-  aFarmer.innerHTML = '<option value="">-- Select Farmer --</option>' +
+  document.getElementById('aFarmer').innerHTML = '<option value="">-- Select Farmer --</option>' +
     (farmers||[]).map(f => `<option value="${f._id}">${f.name}${f.village?' ('+f.village+')':''}</option>`).join('');
-  aWorker.innerHTML = '<option value="">-- Select Worker --</option>' +
+  document.getElementById('aWorker').innerHTML = '<option value="">-- Select Worker --</option>' +
     (workers||[]).map(w => `<option value="${w._id}">${w.name||w.username}</option>`).join('');
   document.getElementById('aStartDate').value = todayISO();
   document.getElementById('aTreesAssigned').value = '';
@@ -1027,10 +1493,10 @@ async function saveAssignment() {
   const treesAssigned = Number(document.getElementById('aTreesAssigned').value)||0;
   if (!farmerId) { showToast('Select a farmer', 'error'); return; }
   if (!workerId) { showToast('Select a worker', 'error'); return; }
-  if (!startDate) { showToast('Select start date', 'error'); return; }
+  if (!startDate) { showToast('Select a start date', 'error'); return; }
   const rateData = await apiFetch('/api/settings/rate');
-  const ratePerTree = rateData ? rateData.ratePerTree : 15;
-  const res = await apiFetch('/api/assignments', { method: 'POST', body: { farmerId, workerId, startDate, treesAssigned, ratePerTree } });
+  const ratePerTree = rateData ? rateData.ratePerTree : 0;
+  const res = await apiFetch('/api/assignments', { method: 'POST', body: JSON.stringify({ farmerId, workerId, startDate, treesAssigned, ratePerTree }) });
   if (res) { closeModal('assignmentModal'); showToast('Assignment created', 'success'); loadAssignments(); }
 }
 
@@ -1043,7 +1509,9 @@ async function deleteAssignment(id) {
 // ===================== WORKER: MY FARMS =====================
 async function loadMyFarms() {
   const assignments = await apiFetch('/api/assignments');
-  const myAssignments = (assignments||[]).filter(a => a.workerId && a.workerId._id === currentUser.userId && a.status === 'active');
+  const myAssignments = (assignments||[]).filter(a => {
+    return String(a.workerId?._id || a.workerId) === String(currentUser.userId) && a.status === 'active';
+  });
   const farmCards = document.getElementById('farmCardsContainer');
   const noMsg = document.getElementById('noFarmsMsg');
   const logSec = document.getElementById('logSection');
@@ -1051,43 +1519,76 @@ async function loadMyFarms() {
 
   if (myAssignments.length === 0) {
     farmCards.innerHTML = '';
-    noMsg.style.display = 'block';
+    noMsg.style.display = 'flex';
     logSec.style.display = 'none';
     return;
   }
   noMsg.style.display = 'none';
   logSec.style.display = 'block';
 
-  // Load logs to show total cut per assignment
-  const logs = await apiFetch('/api/logs');
+  const [logs, rateData] = await Promise.all([apiFetch('/api/logs'), apiFetch('/api/settings/rate')]);
+  const rate = rateData ? rateData.ratePerTree : 0;
+  const today = todayISO();
 
-  farmCards.innerHTML = myAssignments.map(a => {
+  farmCards.innerHTML = myAssignments.map((a, idx) => {
     const fName = a.farmerId ? a.farmerId.name : 'Unknown';
     const village = a.farmerId ? (a.farmerId.village||'-') : '-';
     const trees = a.treesAssigned||0;
     const days = daysBetween(a.startDate);
-    const totalCut = (logs||[]).filter(l => l.assignmentId === a._id).reduce((s,l) => s+l.treesCut,0);
+    const aLogs = (logs||[]).filter(l => l.assignmentId === a._id || l.assignmentId?._id === a._id || String(l.assignmentId) === String(a._id));
+    const totalCut = aLogs.reduce((s,l) => s+(l.treesCut||0), 0);
+    const pct = trees > 0 ? Math.min(100, Math.round((totalCut/trees)*100)) : 0;
+    const daysClass = days >= 55 ? 'red-val' : '';
+    const todayLogged = aLogs.find(l => {
+      const ld = new Date(l.createdAt || l.date);
+      return ld.getFullYear()+'-'+String(ld.getMonth()+1).padStart(2,'0')+'-'+String(ld.getDate()).padStart(2,'0') === today;
+    });
+    const inputId = 'cardLog_'+idx;
+    const btnId = 'cardBtn_'+idx;
+    const logAreaHtml = todayLogged
+      ? `<div class="logged-chip"><i class="fa-solid fa-circle-check"></i>Logged ${fmtNum(todayLogged.treesCut)} trees today</div>`
+      : `<div class="farm-log-row">
+           <input type="number" id="${inputId}" min="1" placeholder="Trees cut today"/>
+           <button class="btn btn-primary btn-sm" id="${btnId}" onclick="logTreesForAssignment('${a._id}','${a.farmerId?a.farmerId._id:''}','${inputId}','${btnId}')"><i class="fa-solid fa-check"></i> Log</button>
+         </div>`;
     return `<div class="farm-card">
-      <h3>🌴 ${fName}</h3>
-      <div class="fc-row"><span class="fc-label">Village</span><span class="fc-value">${village}</span></div>
-      <div class="fc-row"><span class="fc-label">Trees Assigned</span><span class="fc-value">${trees}</span></div>
-      <div class="fc-row"><span class="fc-label">Start Date</span><span class="fc-value">${a.startDate}</span></div>
-      <div class="fc-row"><span class="fc-label">Days Elapsed</span><span class="fc-value">${days} days</span></div>
-      <div class="fc-row"><span class="fc-label">Total Cut</span><span class="fc-value">${totalCut}</span></div>
+      <div class="farm-card-band"></div>
+      <div class="farm-card-body">
+        <div class="farm-card-name">${fName}</div>
+        <div class="farm-card-village"><i class="fa-solid fa-location-dot"></i>${village}</div>
+        <div class="farm-stats-grid">
+          <div class="farm-stat-item"><div class="farm-stat-label">Trees Assigned</div><div class="farm-stat-value">${fmtNum(trees)}</div></div>
+          <div class="farm-stat-item"><div class="farm-stat-label">Days Elapsed</div><div class="farm-stat-value ${daysClass}">${days}d</div></div>
+          <div class="farm-stat-item"><div class="farm-stat-label">Total Cut</div><div class="farm-stat-value">${fmtNum(totalCut)}</div></div>
+          <div class="farm-stat-item"><div class="farm-stat-label">Rate / Tree</div><div class="farm-stat-value">₹${fmtNum(rate)}</div></div>
+        </div>
+        <div class="progress-section">
+          <div class="progress-label">${fmtNum(totalCut)} / ${fmtNum(trees)} trees cut</div>
+          <div class="prog-bar-wrap"><div class="prog-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="farm-log-section">
+          <div class="farm-log-label"><i class="fa-solid fa-pencil" style="margin-right:5px"></i>Log Today's Harvest</div>
+          ${logAreaHtml}
+        </div>
+      </div>
     </div>`;
   }).join('');
 
-  // Build dropdown
-  logSelect.innerHTML = '<option value="">-- Select Farmer --</option>' +
+  logSelect.innerHTML = '<option value="">-- Select --</option>' +
     myAssignments.map(a => {
       const fName = a.farmerId ? a.farmerId.name : 'Unknown';
-      return `<option value="${a._id}|${a.farmerId ? a.farmerId._id : ''}">${fName}${a.farmerId&&a.farmerId.village?' — '+a.farmerId.village:''}</option>`;
+      return `<option value="${a._id}|${a.farmerId?a.farmerId._id:''}">${fName}${a.farmerId&&a.farmerId.village?' — '+a.farmerId.village:''}</option>`;
     }).join('') +
     '<option value="other">Other / Not in list</option>';
-
-  // Store first assignment id for fallback
   logSelect.dataset.firstAssignment = myAssignments[0]._id;
   document.getElementById('otherFields').style.display = 'none';
+}
+
+async function logTreesForAssignment(assignmentId, farmerId, inputId, btnId) {
+  const treesCut = Number(document.getElementById(inputId).value);
+  if (!treesCut || treesCut <= 0) { showToast('Enter trees cut count', 'error'); return; }
+  const res = await apiFetch('/api/logs', { method: 'POST', body: JSON.stringify({ assignmentId, farmerId, treesCut }) });
+  if (res) { showToast('Harvest logged!', 'success'); loadMyFarms(); }
 }
 
 function onLogFarmerChange() {
@@ -1102,21 +1603,15 @@ async function logTrees() {
   if (!treesCut || treesCut <= 0) { showToast('Enter trees cut count', 'error'); return; }
 
   if (selectVal === 'other') {
-    // Create temporary farmer record
     const otherName = document.getElementById('otherFarmerName').value.trim();
     const otherVillage = document.getElementById('otherVillage').value.trim();
     const otherTreeCount = Number(document.getElementById('otherTreeCount').value)||0;
     if (!otherName) { showToast('Enter farmer name', 'error'); return; }
-
-    // Need to log — but we need a valid assignmentId. We require at least one real assignment.
     const firstAssignmentId = document.getElementById('logFarmerSelect').dataset.firstAssignment;
     if (!firstAssignmentId) { showToast('No assignment found to link log to.', 'error'); return; }
-
-    // Create farmer
-    const newFarmer = await apiFetch('/api/farmers', { method: 'POST', body: { name: otherName, village: otherVillage, treeCount: otherTreeCount } });
+    const newFarmer = await apiFetch('/api/farmers', { method: 'POST', body: JSON.stringify({ name: otherName, village: otherVillage, treeCount: otherTreeCount }) });
     if (!newFarmer) return;
-    // Post log using first assignment as placeholder
-    const logRes = await apiFetch('/api/logs', { method: 'POST', body: { assignmentId: firstAssignmentId, farmerId: newFarmer._id, treesCut } });
+    const logRes = await apiFetch('/api/logs', { method: 'POST', body: JSON.stringify({ assignmentId: firstAssignmentId, farmerId: newFarmer._id, treesCut }) });
     if (logRes) {
       showToast('Tree count logged for ' + otherName, 'success');
       document.getElementById('logTreesCut').value = '';
@@ -1129,7 +1624,7 @@ async function logTrees() {
     const parts = selectVal.split('|');
     const assignmentId = parts[0];
     const farmerId = parts[1];
-    const logRes = await apiFetch('/api/logs', { method: 'POST', body: { assignmentId, farmerId, treesCut } });
+    const logRes = await apiFetch('/api/logs', { method: 'POST', body: JSON.stringify({ assignmentId, farmerId, treesCut }) });
     if (logRes) {
       showToast('Tree count logged', 'success');
       document.getElementById('logTreesCut').value = '';
@@ -1140,203 +1635,78 @@ async function logTrees() {
 
 // ===================== WORKER: MY EARNINGS =====================
 async function loadMyEarnings() {
-  const data = await apiFetch('/api/wages/me');
+  const name = currentUser.name || currentUser.username;
+  const earningsNameEl = document.getElementById('earningsWorkerName');
+  if (earningsNameEl) earningsNameEl.textContent = name;
+
+  const [data, logs, rateData] = await Promise.all([
+    apiFetch('/api/wages/me'),
+    apiFetch('/api/logs'),
+    apiFetch('/api/settings/rate')
+  ]);
+  const rate = rateData ? rateData.ratePerTree : 0;
+
   if (!data) return;
-  document.getElementById('myTreesCut').textContent = data.totalCut;
+  const treesEl = document.getElementById('myTreesCut');
+  if (treesEl) treesEl.textContent = fmtNum(data.totalCut);
+  const treeCard = document.getElementById('myTreesCutCard');
+  if (treeCard) treeCard.textContent = fmtNum(data.totalCut);
   document.getElementById('myEarnings').textContent = fmt(data.earnings);
   document.getElementById('myPaid').textContent = fmt(data.totalPaid);
+
   const balEl = document.getElementById('myBalance');
-  balEl.textContent = fmt(data.balance);
-  balEl.style.color = data.balance > 0 ? '#c0392b' : '#2d6a4f';
+  const balCard = document.getElementById('myBalanceCard');
+  if (balEl) {
+    balEl.textContent = fmt(data.balance) + ' Balance';
+    balEl.className = 'eh-balance ' + (data.balance > 0 ? 'balance-owe' : 'balance-clear');
+  }
+  if (balCard) {
+    balCard.textContent = fmt(data.balance);
+    balCard.style.color = data.balance > 0 ? 'var(--danger)' : 'var(--success)';
+  }
+
+  // Recent logs table
+  const tb = document.getElementById('myLogsTable');
+  if (tb && logs) {
+    const myLogs = logs.filter(l => String(l.workerId?._id || l.workerId) === String(currentUser.userId)).reverse().slice(0,10);
+    if (myLogs.length > 0) {
+      tb.innerHTML = myLogs.map(l => {
+        const fName = l.farmerId ? (l.farmerId.name || '-') : '-';
+        const earned = (l.treesCut||0) * rate;
+        return `<tr>
+          <td>${fmtDate(l.date || l.createdAt)}</td>
+          <td>${fName}</td>
+          <td>${fmtNum(l.treesCut)}</td>
+          <td>${fmt(earned)}</td>
+        </tr>`;
+      }).join('');
+    } else {
+      tb.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:28px;color:var(--text-secondary)">No harvest logs yet</td></tr>';
+    }
+  }
 }
 
-// ===================== CLOSE MODAL ON OVERLAY CLICK =====================
+// ===================== MODAL CLOSE EVENTS =====================
 document.querySelectorAll('.modal-overlay').forEach(overlay => {
   overlay.addEventListener('click', e => {
     if (e.target === overlay) overlay.classList.remove('open');
   });
 });
-
-// Close modals with Escape key
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+});
+
+// Sidebar close on outside click (mobile)
+document.addEventListener('click', e => {
+  const sb = document.getElementById('sidebar');
+  const hb = document.querySelector('.hamburger');
+  if (window.innerWidth <= 768 && sb && sb.classList.contains('open')) {
+    if (!sb.contains(e.target) && e.target !== hb && !hb.contains(e.target)) sb.classList.remove('open');
   }
 });
 
-// ===================== DASHBOARD HELPERS =====================
-function renderCycleProgress(days) {
-  const pct = Math.min(100, Math.round((days / 60) * 100));
-  const color = days >= 55 ? '#f0a500' : (days >= 45 ? '#40916c' : '#2d6a4f');
-  return `<div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;background:${color};"></div></div>
-          <div style="font-size:0.75rem;color:#888;margin-top:3px;">${days}/60 days (${pct}%)</div>`;
-}
-
-// ===================== FORMAT HELPERS =====================
-function fmtDate(str) {
-  if (!str) return '-';
-  const [y,m,d] = str.split('-');
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return `${d} ${months[Number(m)-1]} ${y}`;
-}
-
-function fmtNum(n) { return Number(n||0).toLocaleString('en-IN'); }
-
-// ===================== SEARCH / FILTER =====================
-function filterTable(inputId, tableId) {
-  const q = document.getElementById(inputId).value.toLowerCase();
-  const rows = document.querySelectorAll('#' + tableId + ' tr');
-  rows.forEach(row => {
-    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-  });
-}
-
-// ===================== ENHANCED DASHBOARD =====================
-async function loadDashboardEnhanced() {
-  // Enhanced version loads a mini activity summary
-  const logs = await apiFetch('/api/logs');
-  if (!logs) return;
-  // This supplements the main loadDashboard function
-}
-
-// ===================== EXPORT TO CSV =====================
-function exportTableToCSV(tableId, filename) {
-  const table = document.getElementById(tableId);
-  if (!table) return;
-  const rows = table.querySelectorAll('tr');
-  const csv = Array.from(rows).map(row => {
-    const cells = row.querySelectorAll('th,td');
-    return Array.from(cells).map(c => '"' + c.innerText.replace(/"/g,'""') + '"').join(',');
-  }).join('\n');
-  const blob = new Blob([csv], { type: 'text/csv' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename || 'export.csv'; a.click();
-  URL.revokeObjectURL(url);
-}
-
-// ===================== ASSIGNMENT STATUS TOGGLE =====================
-async function toggleAssignmentStatus(id, currentStatus) {
-  const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
-  // Note: requires a PUT /api/assignments/:id endpoint (not currently on server, placeholder)
-  showToast('Status change requires owner action via re-assignment', 'info');
-}
-
-// ===================== WORKER DASHBOARD SUMMARY =====================
-async function loadWorkerSummary() {
-  if (!currentUser || currentUser.role !== 'worker') return;
-  const data = await apiFetch('/api/wages/me', {}, true);
-  return data;
-}
-
-// ===================== NOTIFICATION HELPERS =====================
-function showBanner(containerId, message, type='info') {
-  const c = document.getElementById(containerId);
-  if (!c) return;
-  const b = document.createElement('div');
-  b.className = 'notif-banner ' + type;
-  b.textContent = message;
-  c.prepend(b);
-  setTimeout(() => b.remove(), 5000);
-}
-
-// ===================== CONFIRM DIALOG WRAPPER =====================
-function confirmAction(message, callback) {
-  if (window.confirm(message)) callback();
-}
-
-// ===================== DATE RANGE VALIDATORS =====================
-function validateDateRange(fromId, toId) {
-  const from = document.getElementById(fromId).value;
-  const to = document.getElementById(toId).value;
-  if (from && to && from > to) {
-    showToast('"From" date cannot be after "To" date', 'error');
-    return false;
-  }
-  return true;
-}
-
-// ===================== KEYBOARD SHORTCUT HINTS =====================
-// Ctrl+D = Dashboard, Ctrl+W = Wages, Ctrl+R = Reports, Ctrl+S = Settings
-document.addEventListener('keydown', e => {
-  if (!currentUser || !e.ctrlKey) return;
-  if (currentUser.role === 'owner') {
-    if (e.key === 'd') { e.preventDefault(); showPage('dashboard'); }
-    else if (e.key === 'w') { e.preventDefault(); showPage('wages'); }
-    else if (e.key === 'r') { e.preventDefault(); showPage('reports'); }
-  }
-});
-
-// ===================== RESPONSIVE HELPERS =====================
-function isMobile() { return window.innerWidth <= 768; }
-
-window.addEventListener('resize', () => {
-  if (!isMobile()) {
-    const sb = document.getElementById('sidebar');
-    if (sb) sb.classList.remove('open');
-  }
-});
-
-// ===================== LOCAL STORAGE PREFERENCES =====================
-function savePref(key, val) {
-  try { localStorage.setItem('skt_' + key, JSON.stringify(val)); } catch(e) {}
-}
-function loadPref(key, def) {
-  try {
-    const v = localStorage.getItem('skt_' + key);
-    return v !== null ? JSON.parse(v) : def;
-  } catch(e) { return def; }
-}
-
-// ===================== APP VERSION / INFO =====================
-const APP_VERSION = '2.0.0';
-const APP_NAME = 'Sri Kuzhali Traders';
-
-// ===================== CYCLE STATUS HELPER =====================
-function getCycleStatus(startDate) {
-  const days = daysBetween(startDate);
-  if (days >= 55) return { label: '⚠ Ready to Cut', cls: 'badge-warning', days };
-  if (days >= 45) return { label: '🟡 Approaching', cls: 'badge-warning', days };
-  return { label: '✅ Active', cls: 'badge-success', days };
-}
-
-// ===================== MONEY FORMATTING =====================
-function formatMoney(amount) {
-  const n = Number(amount) || 0;
-  if (n >= 100000) return '₹' + (n/100000).toFixed(1) + 'L';
-  if (n >= 1000) return '₹' + (n/1000).toFixed(1) + 'K';
-  return '₹' + n.toLocaleString('en-IN');
-}
-
-// ===================== TREE COUNT HISTORY =====================
-async function getWorkerTreeHistory(workerId) {
-  if (!workerId) return [];
-  const logs = await apiFetch('/api/logs');
-  if (!logs) return [];
-  return logs.filter(l => l.workerId === workerId || l.workerId?._id === workerId);
-}
-
-// ===================== ASSIGNMENT DAYS BREAKDOWN =====================
-function getAssignmentDayInfo(startDate) {
-  const days = daysBetween(startDate);
-  const remaining = Math.max(0, 55 - days);
-  const overdue = Math.max(0, days - 55);
-  return { days, remaining, overdue, pct: Math.min(100, Math.round((days/60)*100)) };
-}
-
-// ===================== FOOTER =====================
-function renderFooter() {
-  const existing = document.querySelector('.footer-note');
-  if (!existing) {
-    const footer = document.createElement('div');
-    footer.className = 'footer-note';
-    footer.innerHTML = `${APP_NAME} &copy; ${new Date().getFullYear()} &nbsp;|&nbsp; v${APP_VERSION}`;
-    document.getElementById('mainContent').appendChild(footer);
-  }
-}
-
-// ===================== INIT =====================
-window.addEventListener('DOMContentLoaded', () => { init().then(renderFooter); });
+// ===================== BOOT =====================
+window.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
