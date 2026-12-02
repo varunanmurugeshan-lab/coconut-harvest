@@ -1,0 +1,121 @@
+===========================================================
+  COCONUT HARVEST – Sri Kuzhali Traders
+  Field Operations Site — Instructions
+===========================================================
+
+HOW TO OPEN
+-----------
+1. Make sure both "index.html" and "logo.png" are in the same folder.
+2. Double-click "index.html" to open it in your default web browser
+   (Chrome, Firefox, or Edge all work correctly).
+3. No server, no installation, and no internet connection is needed
+   after the page loads. Font Awesome icons do require internet
+   the first time the page loads.
+
+NOTE: All data is stored in your browser's localStorage. This means
+the data is saved on this device only. Clearing browser data or
+using a different browser/device will start fresh with no data.
+
+
+DEFAULT OWNER LOGIN
+-------------------
+  Username : owner
+  Password : owner123
+
+Log in with these credentials to access the full owner dashboard.
+
+
+OWNER — HOW TO CREATE WORKERS
+------------------------------
+1. Log in as owner.
+2. Click "Workers" in the left sidebar.
+3. Click "+ Add Worker".
+4. Fill in a unique username, password, full name, and phone number.
+5. Click "Save". The worker can now log in using those credentials.
+
+
+OWNER — HOW TO ADD FARMERS
+---------------------------
+1. Click "Farmers" in the sidebar.
+2. Click "+ Add Farmer".
+3. Enter the farmer's name (required), village, tree count,
+   nickname, and any notes.
+4. Click "Save".
+
+
+OWNER — HOW TO ADD ASSIGNMENTS
+--------------------------------
+1. Click "Assignments" in the sidebar.
+2. Click "+ Add Assignment".
+3. Select a farmer and a worker from the dropdowns.
+4. Set a start date (defaults to today), trees assigned, and
+   the rate per tree (pre-filled from Settings).
+5. Click "Save".
+Assignments older than 55 days will be highlighted and flagged
+as "Ready for Next Cut" on the Dashboard and Assignments page.
+
+
+OWNER — WAGES AND PAYMENTS
+---------------------------
+1. Click "Wages" in the sidebar to see each worker's earnings,
+   total paid, and balance due.
+2. Click "Pay" next to a worker to record a payment.
+3. Payment history is shown below the summary table.
+
+
+OWNER — REPORTS
+---------------
+1. Click "Reports" in the sidebar.
+2. Set a "From" and "To" date range, then click "Filter".
+3. The table shows each cut log with worker, farmer, and tree count.
+4. Summary cards above the table show totals for the period.
+
+
+OWNER — SETTINGS
+----------------
+1. Click "Settings" in the sidebar.
+2. Update the "Rate Per Tree" value (default ₹15).
+3. Click "Save Rate". This rate is used in all wage and
+   revenue calculations.
+
+
+WORKER — HOW TO LOG IN
+-----------------------
+Workers log in at the same page (index.html) using the username
+and password the owner created for them.
+Workers only see their own farms and earnings — no owner data.
+
+
+WORKER — HOW TO LOG CUT TREES
+-------------------------------
+1. Log in as a worker.
+2. Click "My Farms" to see all active assignments.
+3. Enter the number of trees cut today in the input box on a
+   farm card and click "Log".
+   - If you already logged a cut for today on that farm,
+     the new number is ADDED to the existing count.
+4. The count immediately appears in the owner's Dashboard and
+   Reports totals.
+
+
+WORKER — MY EARNINGS
+--------------------
+Click "My Earnings" to see your total trees cut, total earnings,
+amount paid so far, and the balance still due to you.
+
+
+IMPORTANT NOTES
+---------------
+- logo.png must be in the same folder as index.html for the
+  company logo to appear. If the file is missing a green leaf
+  icon is shown as a fallback.
+- Data is stored in browser localStorage — it is device-specific.
+  Switching to a different browser or clearing site data will
+  reset all records.
+- There is no cloud sync or backup built in. Consider exporting
+  data manually if you need a backup.
+
+===========================================================
+  Sri Kuzhali Traders — Nature in Every Trade
+  © 2024 Sri Kuzhali Traders
+===========================================================

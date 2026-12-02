@@ -1,0 +1,1342 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sri Kuzhali Traders</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f0;min-height:100vh;}
+
+/* LOGIN */
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#1b4332,#2d6a4f);}
+.login-box{background:#fff;border-radius:16px;padding:40px 36px;width:380px;max-width:95vw;box-shadow:0 8px 32px rgba(0,0,0,0.25);}
+.login-logo{text-align:center;margin-bottom:18px;}
+.login-logo img{width:80px;height:80px;object-fit:contain;border-radius:50%;}
+.login-logo .fallback-icon{font-size:64px;line-height:1;}
+.login-title{text-align:center;color:#1b4332;font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+.login-tagline{text-align:center;color:#2d6a4f;font-size:0.9rem;margin-bottom:24px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:0.85rem;font-weight:600;color:#1b4332;margin-bottom:6px;}
+.form-group input{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;font-size:0.95rem;transition:border-color 0.2s;}
+.form-group input:focus{outline:none;border-color:#2d6a4f;}
+.btn-login{width:100%;padding:12px;background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:8px;}
+.btn-login:hover{background:linear-gradient(135deg,#2d6a4f,#40916c);}
+#loginError{color:#c0392b;text-align:center;font-size:0.88rem;margin-top:10px;min-height:20px;}
+
+/* APP */
+#appScreen{display:none;}
+.sidebar{position:fixed;top:0;left:0;width:240px;height:100vh;background:linear-gradient(180deg,#1b4332,#2d6a4f);color:#fff;display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.15);}
+.sidebar-header .brand{font-size:1rem;font-weight:700;line-height:1.3;}
+.sidebar-header .sub{font-size:0.75rem;opacity:0.75;margin-top:2px;}
+.sidebar-user{padding:14px 20px;font-size:0.82rem;opacity:0.85;border-bottom:1px solid rgba(255,255,255,0.1);}
+.sidebar-user span{font-weight:600;}
+nav{flex:1;padding:12px 0;}
+nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.9rem;cursor:pointer;border-left:3px solid transparent;transition:all 0.2s;}
+nav a:hover,nav a.active{background:rgba(255,255,255,0.12);color:#fff;border-left-color:#b5833a;}
+nav a .nav-icon{font-size:1.1rem;width:22px;text-align:center;}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.1);}
+.btn-logout{width:100%;padding:9px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);border-radius:7px;cursor:pointer;font-size:0.88rem;}
+.btn-logout:hover{background:rgba(255,255,255,0.2);}
+
+.main-content{margin-left:240px;padding:28px 32px;min-height:100vh;}
+.hamburger{display:none;position:fixed;top:14px;left:14px;z-index:200;background:#1b4332;color:#fff;border:none;border-radius:7px;padding:8px 11px;font-size:1.3rem;cursor:pointer;}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+.page-header{margin-bottom:24px;}
+.page-header h1{font-size:1.6rem;color:#1b4332;font-weight:700;}
+.page-header p{color:#555;font-size:0.9rem;margin-top:4px;}
+
+/* CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-bottom:28px;}
+.stat-card{background:#fff;border-radius:12px;padding:20px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-left:4px solid #2d6a4f;}
+.stat-card .stat-label{font-size:0.78rem;color:#666;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+.stat-card .stat-value{font-size:1.8rem;font-weight:700;color:#1b4332;}
+.stat-card.gold{border-left-color:#b5833a;}
+.stat-card.gold .stat-value{color:#b5833a;}
+
+/* ALERTS */
+.alerts-section{margin-bottom:28px;}
+.alerts-section h2{font-size:1.1rem;color:#1b4332;margin-bottom:12px;font-weight:600;}
+.alert-card{background:#fff7e6;border:1px solid #f0a500;border-radius:10px;padding:14px 18px;margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.alert-card .alert-icon{font-size:1.4rem;}
+.alert-card .alert-info strong{color:#7a5000;font-size:0.95rem;}
+.alert-card .alert-info p{color:#a06b00;font-size:0.82rem;margin-top:2px;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.07);margin-bottom:24px;}
+table{width:100%;border-collapse:collapse;min-width:500px;}
+table th{background:#1b4332;color:#fff;padding:11px 14px;text-align:left;font-size:0.82rem;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+table td{padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:0.88rem;color:#333;}
+table tr:last-child td{border-bottom:none;}
+table tr:nth-child(even) td{background:#f9fdf9;}
+table tr:hover td{background:#eef6f0;}
+.row-warning td{background:#fff7e6 !important;}
+.row-warning:hover td{background:#ffecc9 !important;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:none;border-radius:7px;cursor:pointer;font-size:0.85rem;font-weight:500;transition:opacity 0.2s;}
+.btn:hover{opacity:0.85;}
+.btn-primary{background:#2d6a4f;color:#fff;}
+.btn-danger{background:#c0392b;color:#fff;}
+.btn-secondary{background:#6c757d;color:#fff;}
+.btn-warning{background:#f0a500;color:#fff;}
+.btn-sm{padding:5px 10px;font-size:0.8rem;}
+
+/* SETTINGS TABS */
+.tab-nav{display:flex;gap:4px;margin-bottom:20px;border-bottom:2px solid #e0e0e0;flex-wrap:wrap;}
+.tab-btn{padding:9px 18px;background:none;border:none;cursor:pointer;font-size:0.9rem;color:#666;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
+.tab-btn.active{color:#1b4332;border-bottom-color:#2d6a4f;font-weight:600;}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fff;border-radius:14px;padding:28px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,0.25);}
+.modal-box h3{font-size:1.15rem;color:#1b4332;margin-bottom:20px;font-weight:700;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+
+/* FORM */
+.form-row{margin-bottom:14px;}
+.form-row label{display:block;font-size:0.82rem;font-weight:600;color:#333;margin-bottom:5px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;}
+.form-row input:focus,.form-row select:focus{outline:none;border-color:#2d6a4f;}
+.form-row input[readonly]{background:#f5f5f5;color:#666;}
+
+/* TOAST */
+#toastContainer{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{padding:12px 20px;border-radius:9px;color:#fff;font-size:0.88rem;font-weight:500;min-width:220px;box-shadow:0 4px 12px rgba(0,0,0,0.2);animation:slideIn 0.3s ease;}
+.toast.success{background:#2d6a4f;}
+.toast.error{background:#c0392b;}
+.toast.info{background:#1b4332;}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes fadeOut{from{opacity:1;}to{opacity:0;}}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.section-header h2{font-size:1.05rem;color:#1b4332;font-weight:600;}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:0.75rem;font-weight:600;}
+.badge-success{background:#d4edda;color:#155724;}
+.badge-warning{background:#fff3cd;color:#856404;}
+.badge-danger{background:#f8d7da;color:#721c24;}
+
+/* FILTER ROW */
+.filter-row{display:flex;gap:12px;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;}
+.filter-row .form-row{margin-bottom:0;}
+
+/* WORKER FARM CARDS */
+.farm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:24px;}
+.farm-card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid #2d6a4f;}
+.farm-card h3{color:#1b4332;font-size:1rem;margin-bottom:10px;}
+.farm-card .fc-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:4px 0;border-bottom:1px solid #f0f0f0;}
+.farm-card .fc-row:last-child{border-bottom:none;}
+.farm-card .fc-label{color:#666;}
+.farm-card .fc-value{font-weight:600;color:#1b4332;}
+
+/* LOG SECTION */
+.log-section{background:#fff;border-radius:12px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,0.08);margin-bottom:24px;}
+.log-section h2{font-size:1.05rem;color:#1b4332;font-weight:600;margin-bottom:16px;}
+.other-fields{display:none;margin-top:12px;padding:14px;background:#f9fdf9;border-radius:8px;border:1px solid #d0e8d8;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:48px 20px;color:#666;}
+.empty-state .es-icon{font-size:3rem;margin-bottom:12px;}
+.empty-state p{font-size:1rem;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform 0.3s;}
+  .sidebar.open{transform:translateX(0);}
+  .main-content{margin-left:0;padding:20px 16px;padding-top:60px;}
+  .hamburger{display:block;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+.rate-box{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.07);max-width:360px;}
+.balance-due{color:#c0392b;font-weight:700;}
+.payment-btn{padding:5px 12px;background:#2d6a4f;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:0.82rem;}
+.action-btns{display:flex;gap:6px;}
+
+/* PROGRESS BAR */
+.progress-wrap{background:#e0e0e0;border-radius:8px;height:8px;overflow:hidden;margin-top:6px;}
+.progress-bar{height:100%;background:linear-gradient(90deg,#2d6a4f,#40916c);border-radius:8px;transition:width 0.5s;}
+
+/* INFO PANEL */
+.info-panel{background:linear-gradient(135deg,#eaf4ee,#d4edda);border:1px solid #b7dfc5;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:0.88rem;color:#1b4332;}
+.info-panel strong{font-weight:700;}
+
+/* SUMMARY BAR */
+.summary-bar{display:flex;gap:16px;flex-wrap:wrap;background:#fff;border-radius:10px;padding:14px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:20px;}
+.summary-item{display:flex;flex-direction:column;min-width:100px;}
+.summary-item .s-label{font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:0.4px;}
+.summary-item .s-val{font-size:1.1rem;font-weight:700;color:#1b4332;margin-top:2px;}
+.summary-item .s-val.gold{color:#b5833a;}
+.summary-item .s-val.red{color:#c0392b;}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid #e8e8e8;margin:20px 0;}
+
+/* PILL */
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.76rem;font-weight:600;background:#e8f5ee;color:#1b4332;margin-left:4px;}
+
+/* HELP TEXT */
+.help-text{font-size:0.78rem;color:#888;margin-top:4px;}
+
+/* TOOLTIP */
+[data-tip]{position:relative;cursor:help;}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:120%;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:4px 10px;border-radius:6px;font-size:0.76rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;z-index:999;}
+[data-tip]:hover::after{opacity:1;}
+
+/* SPINNER */
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* INLINE FORM */
+.inline-form{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px;}
+.inline-form .form-row{margin-bottom:0;flex:1;min-width:140px;}
+
+/* CARD GRID 2-COL */
+.card-grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:24px;}
+.info-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.07);}
+.info-card h4{color:#1b4332;font-size:0.95rem;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px;}
+.info-card p{font-size:0.85rem;color:#555;line-height:1.6;}
+
+/* STATUS INDICATORS */
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.status-dot.green{background:#2d6a4f;}
+.status-dot.red{background:#c0392b;}
+.status-dot.orange{background:#f0a500;}
+
+/* NOTIFICATION BANNER */
+.notif-banner{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px 16px;margin-bottom:16px;font-size:0.87rem;color:#856404;display:flex;align-items:center;gap:10px;}
+.notif-banner.success{background:#d4edda;border-color:#28a745;color:#155724;}
+.notif-banner.error{background:#f8d7da;border-color:#dc3545;color:#721c24;}
+
+/* ICON BUTTON */
+.icon-btn{background:none;border:none;cursor:pointer;padding:5px;border-radius:5px;font-size:1rem;transition:background 0.15s;}
+.icon-btn:hover{background:#f0f0f0;}
+
+/* SEARCH INPUT */
+.search-input-wrap{position:relative;display:inline-block;}
+.search-input-wrap input{padding-left:30px;border:1.5px solid #ddd;border-radius:7px;padding-top:8px;padding-bottom:8px;font-size:0.88rem;}
+.search-input-wrap::before{content:'🔍';position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:0.85rem;}
+
+/* SKELETON LOADER */
+.skeleton{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:6px;height:16px;margin:6px 0;}
+@keyframes shimmer{from{background-position:200% 0;}to{background-position:-200% 0;}}
+
+/* FOOTER NOTE */
+.footer-note{text-align:center;font-size:0.76rem;color:#aaa;padding:16px 0 8px;}
+
+/* HOVER SCALE */
+.stat-card{transition:transform 0.15s;}
+.stat-card:hover{transform:translateY(-2px);}
+.farm-card{transition:transform 0.15s,box-shadow 0.15s;}
+.farm-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.12);}
+
+/* RESPONSIVE TABLE LABELS */
+@media(max-width:600px){
+  table th:nth-child(4),table td:nth-child(4){display:none;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* PRINT */
+@media print{
+  .sidebar,.hamburger,.btn,.modal-overlay,.filter-row button{display:none!important;}
+  .main-content{margin-left:0!important;padding:0!important;}
+  table{font-size:0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="logo.png" alt="Logo" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'"/>
+      <div id="logoFallback" class="fallback-icon" style="display:none">🌿</div>
+    </div>
+    <div class="login-title">Sri Kuzhali Traders</div>
+    <div class="login-tagline">Nature in Every Trade</div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUsername" placeholder="Enter username" autocomplete="username"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    </div>
+    <button class="btn-login" onclick="doLogin()">Login</button>
+    <div id="loginError"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appScreen">
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">🌿 Sri Kuzhali Traders</div>
+      <div class="sub">Nature in Every Trade</div>
+    </div>
+    <div class="sidebar-user">Logged in as: <span id="sidebarUsername"></span></div>
+    <nav id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content" id="mainContent">
+
+    <!-- OWNER: Dashboard -->
+    <div class="page" id="page-dashboard">
+      <div class="page-header"><h1>📊 Dashboard</h1><p>Overview of your coconut harvest operations</p></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total Farmers</div><div class="stat-value" id="statFarmers">-</div></div>
+        <div class="stat-card"><div class="stat-label">Total Trees</div><div class="stat-value" id="statTrees">-</div></div>
+        <div class="stat-card"><div class="stat-label">Total Workers</div><div class="stat-value" id="statWorkers">-</div></div>
+        <div class="stat-card"><div class="stat-label">Trees Cut Today</div><div class="stat-value" id="statToday">-</div></div>
+        <div class="stat-card"><div class="stat-label">Trees Cut This Week</div><div class="stat-value" id="statWeek">-</div></div>
+        <div class="stat-card gold"><div class="stat-label">Revenue This Week</div><div class="stat-value" id="statRevenue">-</div></div>
+      </div>
+      <div class="alerts-section" id="cycleAlerts">
+        <h2>⏰ Cycle Alerts</h2>
+        <div id="alertsContainer"><p style="color:#888;font-size:0.9rem;">Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- OWNER: Wages -->
+    <div class="page" id="page-wages">
+      <div class="page-header"><h1>💰 Wages</h1><p>Worker earnings and payment history</p></div>
+      <div class="section-header">
+        <h2>Worker Wages Summary</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Worker</th><th>Trees Cut</th><th>Earnings</th><th>Total Paid</th><th>Balance Due</th><th>Action</th></tr></thead>
+          <tbody id="wagesTable"></tbody>
+        </table>
+      </div>
+      <div class="section-header">
+        <h2>Payment History</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Worker</th><th>Amount</th><th>Date</th><th>Note</th><th>Action</th></tr></thead>
+          <tbody id="paymentsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- OWNER: Reports -->
+    <div class="page" id="page-reports">
+      <div class="page-header"><h1>📋 Reports</h1><p>Cutting logs and financial summary</p></div>
+      <div class="filter-row">
+        <div class="form-row"><label>From</label><input type="date" id="reportFrom"/></div>
+        <div class="form-row"><label>To</label><input type="date" id="reportTo"/></div>
+        <button class="btn btn-primary" onclick="loadReports()">🔍 Search</button>
+        <button class="btn btn-secondary" onclick="clearReports()">✕ Clear</button>
+      </div>
+      <div class="stats-grid" id="reportCards" style="max-width:720px;">
+        <div class="stat-card"><div class="stat-label">Trees Cut</div><div class="stat-value" id="rTreesCut">-</div></div>
+        <div class="stat-card gold"><div class="stat-label">Earnings</div><div class="stat-value" id="rEarnings">-</div></div>
+        <div class="stat-card"><div class="stat-label">Paid</div><div class="stat-value" id="rPaid">-</div></div>
+        <div class="stat-card"><div class="stat-label">Balance</div><div class="stat-value" id="rBalance">-</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Worker</th><th>Farmer</th><th>Trees Cut</th></tr></thead>
+          <tbody id="reportTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- OWNER: Settings -->
+    <div class="page" id="page-settings">
+      <div class="page-header"><h1>⚙️ Settings</h1><p>Manage rates, farmers, workers, and assignments</p></div>
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab('tab-rate',this)">Rate</button>
+        <button class="tab-btn" onclick="switchTab('tab-farmers',this)">Manage Farmers</button>
+        <button class="tab-btn" onclick="switchTab('tab-labour',this)">Manage Labour</button>
+        <button class="tab-btn" onclick="switchTab('tab-assignments',this)">Assignments</button>
+      </div>
+
+      <!-- Rate Tab -->
+      <div class="tab-pane active" id="tab-rate">
+        <div class="rate-box">
+          <h3 style="color:#1b4332;margin-bottom:16px;">Rate Per Tree (₹)</h3>
+          <div class="form-row"><label>Rate (₹)</label><input type="number" id="rateInput" min="1" step="0.5"/></div>
+          <button class="btn btn-primary" onclick="saveRate()">💾 Save Rate</button>
+        </div>
+      </div>
+
+      <!-- Manage Farmers Tab -->
+      <div class="tab-pane" id="tab-farmers">
+        <div class="section-header">
+          <h2>Farmers List</h2>
+          <button class="btn btn-primary" onclick="openFarmerModal()">➕ Add Farmer</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Village</th><th>Trees</th><th>Notes</th><th>Actions</th></tr></thead>
+            <tbody id="farmersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Manage Labour Tab -->
+      <div class="tab-pane" id="tab-labour">
+        <div class="section-header">
+          <h2>Labour List</h2>
+          <button class="btn btn-primary" onclick="openWorkerModal()">➕ Add Labour</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Username</th><th>Phone</th><th>Actions</th></tr></thead>
+            <tbody id="workersTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Assignments Tab -->
+      <div class="tab-pane" id="tab-assignments">
+        <div class="section-header">
+          <h2>Assignments</h2>
+          <button class="btn btn-primary" onclick="openAssignmentModal()">➕ Add Assignment</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Farmer</th><th>Worker</th><th>Start Date</th><th>Trees</th><th>Days</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="assignmentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKER: My Farms -->
+    <div class="page" id="page-myfarms">
+      <div class="page-header"><h1>🌴 My Farms</h1><p>Your active assignments and tree count logging</p></div>
+      <div id="farmCardsContainer" class="farm-cards"></div>
+      <div id="noFarmsMsg" class="empty-state" style="display:none;">
+        <div class="es-icon">🌴</div>
+        <p>No active assignments. Contact the owner.</p>
+      </div>
+      <div class="log-section" id="logSection" style="display:none;">
+        <h2>📝 Log Tree Count</h2>
+        <div class="form-row">
+          <label>Select Farmer / Assignment</label>
+          <select id="logFarmerSelect" onchange="onLogFarmerChange()">
+            <option value="">-- Select --</option>
+          </select>
+        </div>
+        <div class="other-fields" id="otherFields">
+          <div class="form-row"><label>Farmer Name</label><input type="text" id="otherFarmerName" placeholder="Enter farmer name"/></div>
+          <div class="form-row"><label>Village / Place</label><input type="text" id="otherVillage" placeholder="Enter village/place"/></div>
+          <div class="form-row"><label>Tree Count</label><input type="number" id="otherTreeCount" min="0" placeholder="Total trees"/></div>
+        </div>
+        <div class="form-row" style="margin-top:12px;">
+          <label>Trees Cut Today</label>
+          <input type="number" id="logTreesCut" min="1" placeholder="Number of trees cut"/>
+        </div>
+        <button class="btn btn-primary" onclick="logTrees()">✅ Log Tree Count</button>
+      </div>
+    </div>
+
+    <!-- WORKER: My Earnings -->
+    <div class="page" id="page-myearnings">
+      <div class="page-header"><h1>💵 My Earnings</h1><p>Your total earnings and payment summary</p></div>
+      <div class="stats-grid" style="max-width:720px;">
+        <div class="stat-card"><div class="stat-label">Trees Cut Total</div><div class="stat-value" id="myTreesCut">-</div></div>
+        <div class="stat-card gold"><div class="stat-label">Total Earnings</div><div class="stat-value" id="myEarnings">-</div></div>
+        <div class="stat-card"><div class="stat-label">Total Paid</div><div class="stat-value" id="myPaid">-</div></div>
+        <div class="stat-card"><div class="stat-label">Balance Due</div><div class="stat-value" id="myBalance">-</div></div>
+      </div>
+    </div>
+
+  </div><!-- /main-content -->
+</div><!-- /appScreen -->
+
+<!-- MODALS -->
+
+<!-- Farmer Modal -->
+<div class="modal-overlay" id="farmerModal">
+  <div class="modal-box">
+    <h3 id="farmerModalTitle">Add Farmer</h3>
+    <div class="form-row"><label>Name *</label><input type="text" id="fName"/></div>
+    <div class="form-row"><label>Village</label><input type="text" id="fVillage"/></div>
+    <div class="form-row"><label>Tree Count</label><input type="number" id="fTreeCount" min="0"/></div>
+    <div class="form-row"><label>Notes</label><textarea id="fNotes" rows="2" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('farmerModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFarmer()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Worker Modal -->
+<div class="modal-overlay" id="workerModal">
+  <div class="modal-box">
+    <h3 id="workerModalTitle">Add Labour</h3>
+    <div class="form-row"><label>Name</label><input type="text" id="wName"/></div>
+    <div class="form-row"><label>Username *</label><input type="text" id="wUsername"/></div>
+    <div class="form-row"><label>Phone</label><input type="text" id="wPhone"/></div>
+    <div class="form-row"><label>Password <span id="wPasswordHint" style="font-size:0.75rem;color:#666;">(required for new)</span></label><input type="password" id="wPassword"/></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('workerModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveWorker()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Assignment Modal -->
+<div class="modal-overlay" id="assignmentModal">
+  <div class="modal-box">
+    <h3>Add Assignment</h3>
+    <div class="form-row"><label>Farmer *</label><select id="aFarmer" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;"></select></div>
+    <div class="form-row"><label>Worker *</label><select id="aWorker" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:7px;font-size:0.9rem;"></select></div>
+    <div class="form-row"><label>Start Date *</label><input type="date" id="aStartDate"/></div>
+    <div class="form-row"><label>Trees Assigned</label><input type="number" id="aTreesAssigned" min="0"/></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('assignmentModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveAssignment()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal-box">
+    <h3>Record Payment</h3>
+    <div class="form-row"><label>Worker</label><input type="text" id="pWorkerName" readonly/></div>
+    <input type="hidden" id="pWorkerId"/>
+    <div class="form-row"><label>Amount (₹) *</label><input type="number" id="pAmount" min="1"/></div>
+    <div class="form-row"><label>Date *</label><input type="date" id="pDate"/></div>
+    <div class="form-row"><label>Note</label><input type="text" id="pNote" placeholder="Optional note"/></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('paymentModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="savePayment()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+let currentUser = null;
+let farmersCache = [];
+let workersCache = [];
+let assignmentsCache = [];
+let editingFarmerId = null;
+let editingWorkerId = null;
+
+// ===================== UTILITY =====================
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function daysBetween(dateStr) {
+  const start = new Date(dateStr);
+  const now = new Date();
+  return Math.floor((now - start) / 86400000);
+}
+
+function fmt(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+
+function showToast(msg, type='info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.style.animation = 'fadeOut 0.4s forwards'; setTimeout(() => t.remove(), 400); }, 2800);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+  if (tabId === 'tab-farmers') loadFarmers();
+  if (tabId === 'tab-labour') loadWorkers();
+  if (tabId === 'tab-assignments') loadAssignments();
+  if (tabId === 'tab-rate') loadRate();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Close sidebar when clicking outside on mobile
+document.addEventListener('click', e => {
+  const sb = document.getElementById('sidebar');
+  const hb = document.querySelector('.hamburger');
+  if (window.innerWidth <= 768 && sb.classList.contains('open')) {
+    if (!sb.contains(e.target) && e.target !== hb) sb.classList.remove('open');
+  }
+});
+
+// ===================== API =====================
+async function apiFetch(url, options = {}, skipRedirect = false) {
+  options.headers = options.headers || {};
+  if (options.body && typeof options.body === 'object') {
+    options.body = JSON.stringify(options.body);
+    options.headers['Content-Type'] = 'application/json';
+  }
+  try {
+    const res = await fetch(url, options);
+    if (res.status === 401) {
+      if (skipRedirect) return null;
+      showLoginScreen();
+      return null;
+    }
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  } catch (e) {
+    if (!skipRedirect) showToast(e.message, 'error');
+    return null;
+  }
+}
+
+// ===================== AUTH =====================
+function showLoginScreen() {
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('appScreen').style.display = 'none';
+  currentUser = null;
+}
+
+function showAppScreen() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appScreen').style.display = 'block';
+}
+
+async function doLogin() {
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.textContent = '';
+  if (!username || !password) { errEl.textContent = 'Please enter username and password'; return; }
+  const data = await apiFetch('/api/auth/login', { method: 'POST', body: { username, password } }, true);
+  if (!data) { errEl.textContent = 'Invalid username or password'; return; }
+  currentUser = data;
+  document.getElementById('loginPassword').value = '';
+  showAppScreen();
+  setupNav();
+  loadInitialPage();
+}
+
+async function doLogout() {
+  await apiFetch('/api/auth/logout', { method: 'POST' }, true);
+  showLoginScreen();
+}
+
+async function init() {
+  const data = await apiFetch('/api/auth/me', {}, true);
+  if (data) {
+    currentUser = data;
+    showAppScreen();
+    setupNav();
+    loadInitialPage();
+  } else {
+    showLoginScreen();
+  }
+}
+
+// ===================== NAV =====================
+function setupNav() {
+  const nav = document.getElementById('sidebarNav');
+  document.getElementById('sidebarUsername').textContent = currentUser.name || currentUser.username;
+  if (currentUser.role === 'owner') {
+    nav.innerHTML = `
+      <a onclick="showPage('dashboard')" id="nav-dashboard"><span class="nav-icon">📊</span>Dashboard</a>
+      <a onclick="showPage('wages')" id="nav-wages"><span class="nav-icon">💰</span>Wages</a>
+      <a onclick="showPage('reports')" id="nav-reports"><span class="nav-icon">📋</span>Reports</a>
+      <a onclick="showPage('settings')" id="nav-settings"><span class="nav-icon">⚙️</span>Settings</a>
+    `;
+  } else {
+    nav.innerHTML = `
+      <a onclick="showPage('myfarms')" id="nav-myfarms"><span class="nav-icon">🌴</span>My Farms</a>
+      <a onclick="showPage('myearnings')" id="nav-myearnings"><span class="nav-icon">💵</span>My Earnings</a>
+    `;
+  }
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  if (window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+  // Load data for page
+  if (name === 'dashboard') loadDashboard();
+  else if (name === 'wages') loadWages();
+  else if (name === 'reports') { loadReports(); }
+  else if (name === 'settings') { loadRate(); }
+  else if (name === 'myfarms') loadMyFarms();
+  else if (name === 'myearnings') loadMyEarnings();
+}
+
+function loadInitialPage() {
+  if (currentUser.role === 'owner') showPage('dashboard');
+  else showPage('myfarms');
+}
+
+// ===================== DASHBOARD =====================
+async function loadDashboard() {
+  const [farmers, workers, todayData, weekData, assignments] = await Promise.all([
+    apiFetch('/api/farmers'),
+    apiFetch('/api/workers'),
+    apiFetch('/api/logs/today-total'),
+    apiFetch('/api/logs/week-total'),
+    apiFetch('/api/assignments')
+  ]);
+  const rateData = await apiFetch('/api/settings/rate');
+  const rate = rateData ? rateData.ratePerTree : 15;
+  if (farmers) {
+    document.getElementById('statFarmers').textContent = farmers.length;
+    document.getElementById('statTrees').textContent = farmers.reduce((s,f) => s + (f.treeCount||0), 0);
+  }
+  if (workers) document.getElementById('statWorkers').textContent = workers.length;
+  if (todayData) document.getElementById('statToday').textContent = todayData.total;
+  if (weekData) {
+    document.getElementById('statWeek').textContent = weekData.total;
+    document.getElementById('statRevenue').textContent = fmt(weekData.total * rate);
+  }
+  // Cycle alerts
+  const container = document.getElementById('alertsContainer');
+  if (assignments && assignments.length > 0) {
+    const alerts = assignments.filter(a => a.status === 'active' && daysBetween(a.startDate) >= 55);
+    if (alerts.length === 0) {
+      container.innerHTML = '<p style="color:#2d6a4f;font-size:0.9rem;">✅ No cycle alerts at this time.</p>';
+    } else {
+      container.innerHTML = alerts.map(a => {
+        const days = daysBetween(a.startDate);
+        const fName = a.farmerId ? a.farmerId.name : 'Unknown';
+        const wName = a.workerId ? (a.workerId.name || a.workerId.username) : 'Unknown';
+        return `<div class="alert-card">
+          <div class="alert-icon">⚠</div>
+          <div class="alert-info">
+            <strong>${fName} — ${wName}</strong>
+            <p>${days} days since last cut. Ready for next harvest cycle.</p>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  } else {
+    container.innerHTML = '<p style="color:#888;font-size:0.9rem;">No assignments found.</p>';
+  }
+}
+
+// ===================== WAGES =====================
+async function loadWages() {
+  const [wages, payments] = await Promise.all([
+    apiFetch('/api/wages'),
+    apiFetch('/api/payments')
+  ]);
+  const wt = document.getElementById('wagesTable');
+  if (wages && wages.length > 0) {
+    wt.innerHTML = wages.map(w => `
+      <tr>
+        <td>${w.name || w.username}</td>
+        <td>${w.totalCut}</td>
+        <td>${fmt(w.earnings)}</td>
+        <td>${fmt(w.totalPaid)}</td>
+        <td class="${w.balance > 0 ? 'balance-due' : ''}">${fmt(w.balance)}</td>
+        <td><button class="payment-btn" onclick="openPaymentModal('${w.workerId}','${w.name||w.username}')">Pay</button></td>
+      </tr>`).join('');
+  } else {
+    wt.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#888;padding:20px;">No workers found</td></tr>';
+  }
+  const pt = document.getElementById('paymentsTable');
+  if (payments && payments.length > 0) {
+    pt.innerHTML = payments.map(p => `
+      <tr>
+        <td>${p.workerId ? (p.workerId.name || p.workerId.username) : '-'}</td>
+        <td>${fmt(p.amount)}</td>
+        <td>${p.date}</td>
+        <td>${p.note || '-'}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deletePayment('${p._id}')">🗑 Delete</button></td>
+      </tr>`).join('');
+  } else {
+    pt.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;padding:20px;">No payments recorded</td></tr>';
+  }
+}
+
+function openPaymentModal(workerId, workerName) {
+  document.getElementById('pWorkerId').value = workerId;
+  document.getElementById('pWorkerName').value = workerName;
+  document.getElementById('pAmount').value = '';
+  document.getElementById('pDate').value = todayISO();
+  document.getElementById('pNote').value = '';
+  openModal('paymentModal');
+}
+
+async function savePayment() {
+  const workerId = document.getElementById('pWorkerId').value;
+  const amount = Number(document.getElementById('pAmount').value);
+  const date = document.getElementById('pDate').value;
+  const note = document.getElementById('pNote').value;
+  if (!amount || amount <= 0) { showToast('Enter a valid amount', 'error'); return; }
+  if (!date) { showToast('Enter payment date', 'error'); return; }
+  const res = await apiFetch('/api/payments', { method: 'POST', body: { workerId, amount, date, note } });
+  if (res) { closeModal('paymentModal'); showToast('Payment recorded', 'success'); loadWages(); }
+}
+
+async function deletePayment(id) {
+  if (!confirm('Delete this payment?')) return;
+  const res = await apiFetch('/api/payments/' + id, { method: 'DELETE' });
+  if (res) { showToast('Payment deleted', 'success'); loadWages(); }
+}
+
+// ===================== REPORTS =====================
+async function loadReports() {
+  const from = document.getElementById('reportFrom').value;
+  const to = document.getElementById('reportTo').value;
+  const url = '/api/reports' + (from && to ? '?from='+from+'&to='+to : '');
+  const data = await apiFetch(url);
+  if (!data) return;
+  document.getElementById('rTreesCut').textContent = data.totalCut;
+  document.getElementById('rEarnings').textContent = fmt(data.totalEarnings);
+  document.getElementById('rPaid').textContent = fmt(data.totalPaid);
+  document.getElementById('rBalance').textContent = fmt(data.balance);
+  const tb = document.getElementById('reportTable');
+  if (data.detail && data.detail.length > 0) {
+    tb.innerHTML = data.detail.map(r => `<tr><td>${r.date}</td><td>${r.worker}</td><td>${r.farmer}</td><td>${r.treesCut}</td></tr>`).join('');
+  } else {
+    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#888;padding:20px;">No records found</td></tr>';
+  }
+}
+
+function clearReports() {
+  document.getElementById('reportFrom').value = '';
+  document.getElementById('reportTo').value = '';
+  loadReports();
+}
+
+// ===================== SETTINGS — RATE =====================
+async function loadRate() {
+  const data = await apiFetch('/api/settings/rate');
+  if (data) document.getElementById('rateInput').value = data.ratePerTree;
+}
+
+async function saveRate() {
+  const v = Number(document.getElementById('rateInput').value);
+  if (!v || v <= 0) { showToast('Enter a valid rate', 'error'); return; }
+  const res = await apiFetch('/api/settings/rate', { method: 'PUT', body: { ratePerTree: v } });
+  if (res) showToast('Rate saved', 'success');
+}
+
+// ===================== SETTINGS — FARMERS =====================
+async function loadFarmers() {
+  const data = await apiFetch('/api/farmers');
+  farmersCache = data || [];
+  const tb = document.getElementById('farmersTable');
+  if (farmersCache.length > 0) {
+    tb.innerHTML = farmersCache.map(f => `
+      <tr>
+        <td>${f.name}</td>
+        <td>${f.village||'-'}</td>
+        <td>${f.treeCount||0}</td>
+        <td>${f.notes||'-'}</td>
+        <td class="action-btns">
+          <button class="btn btn-secondary btn-sm" onclick="openFarmerModal('${f._id}')">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteFarmer('${f._id}')">🗑 Delete</button>
+        </td>
+      </tr>`).join('');
+  } else {
+    tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#888;padding:20px;">No farmers found</td></tr>';
+  }
+}
+
+function openFarmerModal(id) {
+  editingFarmerId = id || null;
+  if (id) {
+    const f = farmersCache.find(x => x._id === id);
+    document.getElementById('farmerModalTitle').textContent = 'Edit Farmer';
+    document.getElementById('fName').value = f.name;
+    document.getElementById('fVillage').value = f.village||'';
+    document.getElementById('fTreeCount').value = f.treeCount||0;
+    document.getElementById('fNotes').value = f.notes||'';
+  } else {
+    document.getElementById('farmerModalTitle').textContent = 'Add Farmer';
+    document.getElementById('fName').value = '';
+    document.getElementById('fVillage').value = '';
+    document.getElementById('fTreeCount').value = '';
+    document.getElementById('fNotes').value = '';
+  }
+  openModal('farmerModal');
+}
+
+async function saveFarmer() {
+  const name = document.getElementById('fName').value.trim();
+  if (!name) { showToast('Farmer name is required', 'error'); return; }
+  const body = {
+    name,
+    village: document.getElementById('fVillage').value.trim(),
+    treeCount: Number(document.getElementById('fTreeCount').value) || 0,
+    notes: document.getElementById('fNotes').value.trim()
+  };
+  let res;
+  if (editingFarmerId) {
+    res = await apiFetch('/api/farmers/' + editingFarmerId, { method: 'PUT', body });
+  } else {
+    res = await apiFetch('/api/farmers', { method: 'POST', body });
+  }
+  if (res) {
+    closeModal('farmerModal');
+    showToast(editingFarmerId ? 'Farmer updated' : 'Farmer added', 'success');
+    loadFarmers();
+  }
+}
+
+async function deleteFarmer(id) {
+  if (!confirm('Delete this farmer?')) return;
+  const res = await apiFetch('/api/farmers/' + id, { method: 'DELETE' });
+  if (res) { showToast('Farmer deleted', 'success'); loadFarmers(); }
+}
+
+// ===================== SETTINGS — WORKERS =====================
+async function loadWorkers() {
+  const data = await apiFetch('/api/workers');
+  workersCache = data || [];
+  const tb = document.getElementById('workersTable');
+  if (workersCache.length > 0) {
+    tb.innerHTML = workersCache.map(w => `
+      <tr>
+        <td>${w.name||'-'}</td>
+        <td>${w.username}</td>
+        <td>${w.phone||'-'}</td>
+        <td class="action-btns">
+          <button class="btn btn-secondary btn-sm" onclick="openWorkerModal('${w._id}')">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteWorker('${w._id}')">🗑 Delete</button>
+        </td>
+      </tr>`).join('');
+  } else {
+    tb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#888;padding:20px;">No workers found</td></tr>';
+  }
+}
+
+function openWorkerModal(id) {
+  editingWorkerId = id || null;
+  if (id) {
+    const w = workersCache.find(x => x._id === id);
+    document.getElementById('workerModalTitle').textContent = 'Edit Labour';
+    document.getElementById('wName').value = w.name||'';
+    document.getElementById('wUsername').value = w.username;
+    document.getElementById('wPhone').value = w.phone||'';
+    document.getElementById('wPassword').value = '';
+    document.getElementById('wPasswordHint').textContent = '(leave blank to keep)';
+  } else {
+    document.getElementById('workerModalTitle').textContent = 'Add Labour';
+    document.getElementById('wName').value = '';
+    document.getElementById('wUsername').value = '';
+    document.getElementById('wPhone').value = '';
+    document.getElementById('wPassword').value = '';
+    document.getElementById('wPasswordHint').textContent = '(required for new)';
+  }
+  openModal('workerModal');
+}
+
+async function saveWorker() {
+  const name = document.getElementById('wName').value.trim();
+  const username = document.getElementById('wUsername').value.trim();
+  const phone = document.getElementById('wPhone').value.trim();
+  const password = document.getElementById('wPassword').value;
+  if (!username) { showToast('Username is required', 'error'); return; }
+  if (!editingWorkerId && !password) { showToast('Password is required', 'error'); return; }
+  const body = { name, username, phone };
+  if (password) body.password = password;
+  let res;
+  if (editingWorkerId) {
+    res = await apiFetch('/api/workers/' + editingWorkerId, { method: 'PUT', body });
+  } else {
+    res = await apiFetch('/api/workers', { method: 'POST', body });
+  }
+  if (res) {
+    closeModal('workerModal');
+    showToast(editingWorkerId ? 'Worker updated' : 'Worker added', 'success');
+    loadWorkers();
+  }
+}
+
+async function deleteWorker(id) {
+  if (!confirm('Delete this worker?')) return;
+  const res = await apiFetch('/api/workers/' + id, { method: 'DELETE' });
+  if (res) { showToast('Worker deleted', 'success'); loadWorkers(); }
+}
+
+// ===================== SETTINGS — ASSIGNMENTS =====================
+async function loadAssignments() {
+  const data = await apiFetch('/api/assignments');
+  assignmentsCache = data || [];
+  const tb = document.getElementById('assignmentsTable');
+  if (assignmentsCache.length > 0) {
+    tb.innerHTML = assignmentsCache.map(a => {
+      const days = daysBetween(a.startDate);
+      const warn = days >= 55;
+      const fName = a.farmerId ? a.farmerId.name : '-';
+      const wName = a.workerId ? (a.workerId.name || a.workerId.username) : '-';
+      return `<tr class="${warn ? 'row-warning' : ''}">
+        <td>${fName}</td>
+        <td>${wName}</td>
+        <td>${a.startDate}</td>
+        <td>${a.treesAssigned||0}</td>
+        <td>${days} ${warn ? '<span class="badge badge-warning">⚠ Cycle</span>' : ''}</td>
+        <td><span class="badge ${a.status==='active'?'badge-success':'badge-danger'}">${a.status}</span></td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteAssignment('${a._id}')">🗑 Delete</button></td>
+      </tr>`;
+    }).join('');
+  } else {
+    tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#888;padding:20px;">No assignments found</td></tr>';
+  }
+}
+
+async function openAssignmentModal() {
+  const [farmers, workers] = await Promise.all([apiFetch('/api/farmers'), apiFetch('/api/workers')]);
+  const aFarmer = document.getElementById('aFarmer');
+  const aWorker = document.getElementById('aWorker');
+  aFarmer.innerHTML = '<option value="">-- Select Farmer --</option>' +
+    (farmers||[]).map(f => `<option value="${f._id}">${f.name}${f.village?' ('+f.village+')':''}</option>`).join('');
+  aWorker.innerHTML = '<option value="">-- Select Worker --</option>' +
+    (workers||[]).map(w => `<option value="${w._id}">${w.name||w.username}</option>`).join('');
+  document.getElementById('aStartDate').value = todayISO();
+  document.getElementById('aTreesAssigned').value = '';
+  openModal('assignmentModal');
+}
+
+async function saveAssignment() {
+  const farmerId = document.getElementById('aFarmer').value;
+  const workerId = document.getElementById('aWorker').value;
+  const startDate = document.getElementById('aStartDate').value;
+  const treesAssigned = Number(document.getElementById('aTreesAssigned').value)||0;
+  if (!farmerId) { showToast('Select a farmer', 'error'); return; }
+  if (!workerId) { showToast('Select a worker', 'error'); return; }
+  if (!startDate) { showToast('Select start date', 'error'); return; }
+  const rateData = await apiFetch('/api/settings/rate');
+  const ratePerTree = rateData ? rateData.ratePerTree : 15;
+  const res = await apiFetch('/api/assignments', { method: 'POST', body: { farmerId, workerId, startDate, treesAssigned, ratePerTree } });
+  if (res) { closeModal('assignmentModal'); showToast('Assignment created', 'success'); loadAssignments(); }
+}
+
+async function deleteAssignment(id) {
+  if (!confirm('Delete this assignment?')) return;
+  const res = await apiFetch('/api/assignments/' + id, { method: 'DELETE' });
+  if (res) { showToast('Assignment deleted', 'success'); loadAssignments(); }
+}
+
+// ===================== WORKER: MY FARMS =====================
+async function loadMyFarms() {
+  const assignments = await apiFetch('/api/assignments');
+  const myAssignments = (assignments||[]).filter(a => a.workerId && a.workerId._id === currentUser.userId && a.status === 'active');
+  const farmCards = document.getElementById('farmCardsContainer');
+  const noMsg = document.getElementById('noFarmsMsg');
+  const logSec = document.getElementById('logSection');
+  const logSelect = document.getElementById('logFarmerSelect');
+
+  if (myAssignments.length === 0) {
+    farmCards.innerHTML = '';
+    noMsg.style.display = 'block';
+    logSec.style.display = 'none';
+    return;
+  }
+  noMsg.style.display = 'none';
+  logSec.style.display = 'block';
+
+  // Load logs to show total cut per assignment
+  const logs = await apiFetch('/api/logs');
+
+  farmCards.innerHTML = myAssignments.map(a => {
+    const fName = a.farmerId ? a.farmerId.name : 'Unknown';
+    const village = a.farmerId ? (a.farmerId.village||'-') : '-';
+    const trees = a.treesAssigned||0;
+    const days = daysBetween(a.startDate);
+    const totalCut = (logs||[]).filter(l => l.assignmentId === a._id).reduce((s,l) => s+l.treesCut,0);
+    return `<div class="farm-card">
+      <h3>🌴 ${fName}</h3>
+      <div class="fc-row"><span class="fc-label">Village</span><span class="fc-value">${village}</span></div>
+      <div class="fc-row"><span class="fc-label">Trees Assigned</span><span class="fc-value">${trees}</span></div>
+      <div class="fc-row"><span class="fc-label">Start Date</span><span class="fc-value">${a.startDate}</span></div>
+      <div class="fc-row"><span class="fc-label">Days Elapsed</span><span class="fc-value">${days} days</span></div>
+      <div class="fc-row"><span class="fc-label">Total Cut</span><span class="fc-value">${totalCut}</span></div>
+    </div>`;
+  }).join('');
+
+  // Build dropdown
+  logSelect.innerHTML = '<option value="">-- Select Farmer --</option>' +
+    myAssignments.map(a => {
+      const fName = a.farmerId ? a.farmerId.name : 'Unknown';
+      return `<option value="${a._id}|${a.farmerId ? a.farmerId._id : ''}">${fName}${a.farmerId&&a.farmerId.village?' — '+a.farmerId.village:''}</option>`;
+    }).join('') +
+    '<option value="other">Other / Not in list</option>';
+
+  // Store first assignment id for fallback
+  logSelect.dataset.firstAssignment = myAssignments[0]._id;
+  document.getElementById('otherFields').style.display = 'none';
+}
+
+function onLogFarmerChange() {
+  const val = document.getElementById('logFarmerSelect').value;
+  document.getElementById('otherFields').style.display = (val === 'other') ? 'block' : 'none';
+}
+
+async function logTrees() {
+  const selectVal = document.getElementById('logFarmerSelect').value;
+  const treesCut = Number(document.getElementById('logTreesCut').value);
+  if (!selectVal) { showToast('Please select a farmer', 'error'); return; }
+  if (!treesCut || treesCut <= 0) { showToast('Enter trees cut count', 'error'); return; }
+
+  if (selectVal === 'other') {
+    // Create temporary farmer record
+    const otherName = document.getElementById('otherFarmerName').value.trim();
+    const otherVillage = document.getElementById('otherVillage').value.trim();
+    const otherTreeCount = Number(document.getElementById('otherTreeCount').value)||0;
+    if (!otherName) { showToast('Enter farmer name', 'error'); return; }
+
+    // Need to log — but we need a valid assignmentId. We require at least one real assignment.
+    const firstAssignmentId = document.getElementById('logFarmerSelect').dataset.firstAssignment;
+    if (!firstAssignmentId) { showToast('No assignment found to link log to.', 'error'); return; }
+
+    // Create farmer
+    const newFarmer = await apiFetch('/api/farmers', { method: 'POST', body: { name: otherName, village: otherVillage, treeCount: otherTreeCount } });
+    if (!newFarmer) return;
+    // Post log using first assignment as placeholder
+    const logRes = await apiFetch('/api/logs', { method: 'POST', body: { assignmentId: firstAssignmentId, farmerId: newFarmer._id, treesCut } });
+    if (logRes) {
+      showToast('Tree count logged for ' + otherName, 'success');
+      document.getElementById('logTreesCut').value = '';
+      document.getElementById('otherFarmerName').value = '';
+      document.getElementById('otherVillage').value = '';
+      document.getElementById('otherTreeCount').value = '';
+      loadMyFarms();
+    }
+  } else {
+    const parts = selectVal.split('|');
+    const assignmentId = parts[0];
+    const farmerId = parts[1];
+    const logRes = await apiFetch('/api/logs', { method: 'POST', body: { assignmentId, farmerId, treesCut } });
+    if (logRes) {
+      showToast('Tree count logged', 'success');
+      document.getElementById('logTreesCut').value = '';
+      loadMyFarms();
+    }
+  }
+}
+
+// ===================== WORKER: MY EARNINGS =====================
+async function loadMyEarnings() {
+  const data = await apiFetch('/api/wages/me');
+  if (!data) return;
+  document.getElementById('myTreesCut').textContent = data.totalCut;
+  document.getElementById('myEarnings').textContent = fmt(data.earnings);
+  document.getElementById('myPaid').textContent = fmt(data.totalPaid);
+  const balEl = document.getElementById('myBalance');
+  balEl.textContent = fmt(data.balance);
+  balEl.style.color = data.balance > 0 ? '#c0392b' : '#2d6a4f';
+}
+
+// ===================== CLOSE MODAL ON OVERLAY CLICK =====================
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// Close modals with Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  }
+});
+
+// ===================== DASHBOARD HELPERS =====================
+function renderCycleProgress(days) {
+  const pct = Math.min(100, Math.round((days / 60) * 100));
+  const color = days >= 55 ? '#f0a500' : (days >= 45 ? '#40916c' : '#2d6a4f');
+  return `<div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;background:${color};"></div></div>
+          <div style="font-size:0.75rem;color:#888;margin-top:3px;">${days}/60 days (${pct}%)</div>`;
+}
+
+// ===================== FORMAT HELPERS =====================
+function fmtDate(str) {
+  if (!str) return '-';
+  const [y,m,d] = str.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${d} ${months[Number(m)-1]} ${y}`;
+}
+
+function fmtNum(n) { return Number(n||0).toLocaleString('en-IN'); }
+
+// ===================== SEARCH / FILTER =====================
+function filterTable(inputId, tableId) {
+  const q = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.querySelectorAll('#' + tableId + ' tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// ===================== ENHANCED DASHBOARD =====================
+async function loadDashboardEnhanced() {
+  // Enhanced version loads a mini activity summary
+  const logs = await apiFetch('/api/logs');
+  if (!logs) return;
+  // This supplements the main loadDashboard function
+}
+
+// ===================== EXPORT TO CSV =====================
+function exportTableToCSV(tableId, filename) {
+  const table = document.getElementById(tableId);
+  if (!table) return;
+  const rows = table.querySelectorAll('tr');
+  const csv = Array.from(rows).map(row => {
+    const cells = row.querySelectorAll('th,td');
+    return Array.from(cells).map(c => '"' + c.innerText.replace(/"/g,'""') + '"').join(',');
+  }).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename || 'export.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ===================== ASSIGNMENT STATUS TOGGLE =====================
+async function toggleAssignmentStatus(id, currentStatus) {
+  const newStatus = currentStatus === 'active' ? 'inactive' : 'active';
+  // Note: requires a PUT /api/assignments/:id endpoint (not currently on server, placeholder)
+  showToast('Status change requires owner action via re-assignment', 'info');
+}
+
+// ===================== WORKER DASHBOARD SUMMARY =====================
+async function loadWorkerSummary() {
+  if (!currentUser || currentUser.role !== 'worker') return;
+  const data = await apiFetch('/api/wages/me', {}, true);
+  return data;
+}
+
+// ===================== NOTIFICATION HELPERS =====================
+function showBanner(containerId, message, type='info') {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const b = document.createElement('div');
+  b.className = 'notif-banner ' + type;
+  b.textContent = message;
+  c.prepend(b);
+  setTimeout(() => b.remove(), 5000);
+}
+
+// ===================== CONFIRM DIALOG WRAPPER =====================
+function confirmAction(message, callback) {
+  if (window.confirm(message)) callback();
+}
+
+// ===================== DATE RANGE VALIDATORS =====================
+function validateDateRange(fromId, toId) {
+  const from = document.getElementById(fromId).value;
+  const to = document.getElementById(toId).value;
+  if (from && to && from > to) {
+    showToast('"From" date cannot be after "To" date', 'error');
+    return false;
+  }
+  return true;
+}
+
+// ===================== KEYBOARD SHORTCUT HINTS =====================
+// Ctrl+D = Dashboard, Ctrl+W = Wages, Ctrl+R = Reports, Ctrl+S = Settings
+document.addEventListener('keydown', e => {
+  if (!currentUser || !e.ctrlKey) return;
+  if (currentUser.role === 'owner') {
+    if (e.key === 'd') { e.preventDefault(); showPage('dashboard'); }
+    else if (e.key === 'w') { e.preventDefault(); showPage('wages'); }
+    else if (e.key === 'r') { e.preventDefault(); showPage('reports'); }
+  }
+});
+
+// ===================== RESPONSIVE HELPERS =====================
+function isMobile() { return window.innerWidth <= 768; }
+
+window.addEventListener('resize', () => {
+  if (!isMobile()) {
+    const sb = document.getElementById('sidebar');
+    if (sb) sb.classList.remove('open');
+  }
+});
+
+// ===================== LOCAL STORAGE PREFERENCES =====================
+function savePref(key, val) {
+  try { localStorage.setItem('skt_' + key, JSON.stringify(val)); } catch(e) {}
+}
+function loadPref(key, def) {
+  try {
+    const v = localStorage.getItem('skt_' + key);
+    return v !== null ? JSON.parse(v) : def;
+  } catch(e) { return def; }
+}
+
+// ===================== APP VERSION / INFO =====================
+const APP_VERSION = '2.0.0';
+const APP_NAME = 'Sri Kuzhali Traders';
+
+// ===================== CYCLE STATUS HELPER =====================
+function getCycleStatus(startDate) {
+  const days = daysBetween(startDate);
+  if (days >= 55) return { label: '⚠ Ready to Cut', cls: 'badge-warning', days };
+  if (days >= 45) return { label: '🟡 Approaching', cls: 'badge-warning', days };
+  return { label: '✅ Active', cls: 'badge-success', days };
+}
+
+// ===================== MONEY FORMATTING =====================
+function formatMoney(amount) {
+  const n = Number(amount) || 0;
+  if (n >= 100000) return '₹' + (n/100000).toFixed(1) + 'L';
+  if (n >= 1000) return '₹' + (n/1000).toFixed(1) + 'K';
+  return '₹' + n.toLocaleString('en-IN');
+}
+
+// ===================== TREE COUNT HISTORY =====================
+async function getWorkerTreeHistory(workerId) {
+  if (!workerId) return [];
+  const logs = await apiFetch('/api/logs');
+  if (!logs) return [];
+  return logs.filter(l => l.workerId === workerId || l.workerId?._id === workerId);
+}
+
+// ===================== ASSIGNMENT DAYS BREAKDOWN =====================
+function getAssignmentDayInfo(startDate) {
+  const days = daysBetween(startDate);
+  const remaining = Math.max(0, 55 - days);
+  const overdue = Math.max(0, days - 55);
+  return { days, remaining, overdue, pct: Math.min(100, Math.round((days/60)*100)) };
+}
+
+// ===================== FOOTER =====================
+function renderFooter() {
+  const existing = document.querySelector('.footer-note');
+  if (!existing) {
+    const footer = document.createElement('div');
+    footer.className = 'footer-note';
+    footer.innerHTML = `${APP_NAME} &copy; ${new Date().getFullYear()} &nbsp;|&nbsp; v${APP_VERSION}`;
+    document.getElementById('mainContent').appendChild(footer);
+  }
+}
+
+// ===================== INIT =====================
+window.addEventListener('DOMContentLoaded', () => { init().then(renderFooter); });
+</script>
+</body>
+</html>
